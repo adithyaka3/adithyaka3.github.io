@@ -44,14 +44,28 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // Add active class to nav link on scroll
-    window.addEventListener('scroll', function() {
+    // Throttle function for scroll events
+    function throttle(func, limit) {
+        let inThrottle;
+        return function() {
+            const args = arguments;
+            const context = this;
+            if (!inThrottle) {
+                func.apply(context, args);
+                inThrottle = true;
+                setTimeout(() => inThrottle = false, limit);
+            }
+        };
+    }
+
+    // Combined scroll handler for performance
+    const handleScroll = throttle(function() {
+        // Add active class to nav link on scroll
         let current = '';
         const sections = document.querySelectorAll('section');
         
         sections.forEach(section => {
             const sectionTop = section.offsetTop;
-            const sectionHeight = section.clientHeight;
             
             if (window.pageYOffset >= (sectionTop - 100)) {
                 current = section.getAttribute('id');
@@ -64,7 +78,17 @@ document.addEventListener('DOMContentLoaded', function() {
                 link.classList.add('active');
             }
         });
-    });
+
+        // Header shadow on scroll
+        const header = document.querySelector('.header');
+        if (window.scrollY > 50) {
+            header.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.1)';
+        } else {
+            header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+        }
+    }, 100);
+
+    window.addEventListener('scroll', handleScroll);
 
     // Add scroll animation for elements
     const observerOptions = {
@@ -88,16 +112,6 @@ document.addEventListener('DOMContentLoaded', function() {
         card.style.transform = 'translateY(20px)';
         card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
         observer.observe(card);
-    });
-
-    // Header shadow on scroll
-    const header = document.querySelector('.header');
-    window.addEventListener('scroll', function() {
-        if (window.scrollY > 50) {
-            header.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.1)';
-        } else {
-            header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
-        }
     });
 
     // Console message
