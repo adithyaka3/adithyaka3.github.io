@@ -1,83 +1,250 @@
-/* 1. GLOBAL STYLES */
-body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    line-height: 1.6;
+/* =========================================
+   Global Reset & Base
+   ========================================= */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&display=swap');
+
+*, *::before, *::after {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    color: #333;
-    background-color: #f4f4f4;
 }
 
-/* 2. NAVIGATION */
+:root {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --border: #222222;
+    --text: #c9c9c9;
+    --text-dim: #555555;
+    --accent: #e8e8e8;
+    --green: #4ade80;
+    --font: 'JetBrains Mono', 'Courier New', monospace;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 18px;
+}
+
+body {
+    font-family: var(--font);
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 16px;
+    min-height: 100vh;
+}
+
+/* =========================================
+   Navigation
+   ========================================= */
 header {
-    background: #2c3e50;
-    color: #fff;
-    padding: 1rem 0;
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
     position: sticky;
     top: 0;
+    background: var(--bg);
+    z-index: 100;
 }
 
 nav {
     display: flex;
-    justify-content: space-around;
+    justify-content: space-between;
     align-items: center;
-    max-width: 1100px;
-    margin: auto;
+    max-width: 900px;
+    margin: 0 auto;
+    height: 52px;
+}
+
+.logo {
+    color: var(--accent);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+}
+
+.logo::before {
+    content: '> ';
+    color: var(--green);
 }
 
 nav ul {
     display: flex;
     list-style: none;
-}
-
-nav ul li {
-    padding: 0 15px;
+    gap: 2rem;
 }
 
 nav a {
-    color: #fff;
+    color: var(--text-dim);
     text-decoration: none;
-    font-weight: bold;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    transition: color 0.15s ease;
 }
 
-/* 3. HERO SECTION */
+nav a:hover,
+nav a.active {
+    color: var(--accent);
+}
+
+/* =========================================
+   Hero Section
+   ========================================= */
 .hero {
-    background: #fff;
-    height: 60vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 0 20px;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 6rem 2rem 4rem;
+}
+
+.hero-label {
+    color: var(--green);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
 }
 
 .hero h1 {
-    font-size: 3rem;
-    margin-bottom: 10px;
+    font-size: 2.2rem;
+    font-weight: 500;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
 }
 
+.hero p {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+    line-height: 1.9;
+}
+
+/* =========================================
+   Button
+   ========================================= */
 .btn {
     display: inline-block;
-    background: #3498db;
-    color: #fff;
-    padding: 10px 25px;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 20px;
     text-decoration: none;
-    border-radius: 5px;
-    margin-top: 20px;
+    font-family: var(--font);
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    transition: border-color 0.15s ease, color 0.15s ease;
 }
 
-/* 4. CONTENT & FOOTER */
+.btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* =========================================
+   Intro / Section
+   ========================================= */
 .intro {
-    max-width: 800px;
-    margin: 40px auto;
-    padding: 20px;
-    background: #fff;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+    border-top: 1px solid var(--border);
 }
 
-footer {
-    text-align: center;
-    padding: 20px;
-    background: #2c3e50;
-    color: white;
+.intro h2 {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
 }
+
+.intro p {
+    color: var(--text);
+    font-size: 0.88rem;
+    max-width: 600px;
+}
+
+.intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2rem;
+    max-width: 800px;
+}
+
+.intro-label {
+    display: block;
+    color: var(--green);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.75rem;
+}
+
+.intro-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.intro-list li {
+    color: var(--text);
+    font-size: 0.85rem;
+    padding-left: 1.2rem;
+    position: relative;
+}
+
+.intro-list li::before {
+    content: '>';
+    position: absolute;
+    left: 0;
+    color: var(--text-dim);
+    font-size: 0.85rem;
+}
+
+/* =========================================
+   Footer
+   ========================================= */
+footer {
+    border-top: 1px solid var(--border);
+    padding: 1.5rem 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+footer p,
+footer a {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: var(--text);
+}
+
+.socials {
+    margin-top: 0.4rem;
+    display: flex;
+    gap: 1.2rem;
+    align-items: center;
+}
+
+.socials a {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.socials svg {
+    width: 14px;
+    height: 14px;
+    fill: currentColor;
+    flex-shrink: 0;
+}
+
+/* =========================================
+   Scrollbar
+   ========================================= */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); }

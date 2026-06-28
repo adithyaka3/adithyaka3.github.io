@@ -1,44 +1,112 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Personal Website</title>
-    <link rel="stylesheet" href="style.css">
+  <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adithya K Anil</title>
+  <meta name="description" content="Personal website of Adithya K Anil.">
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+  <header>
+    <nav>
+      <div class="logo">Adithya K Anil</div>
+      <ul>
+        <li><a href="index.html" class="active">HOME</a></li>
+        <li><a href="projects.html">PROJECTS &amp; EXPERIENCE</a></li>
+        <li><a href="about.html">ABOUT</a></li>
+        <li><a href="contact.html">CONTACT</a></li>
+      </ul>
+    </nav>
+  </header>
 
-    <header>
-        <nav>
-            <div class="logo">Adithya K Anil</div>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="projects.html">Projects</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="contact.html">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
+  <main>
+    <section class="hero">
+      <p class="hero-label">hello world</p>
+      <h1>I am Adithya K Anil !</h1>
+      <p>An Undergraduate Student pursuing <br> B.Tech in Mathematics and Computer Science at<br> Indian Institute of
+        Science</p>
+    </section>
 
-    <main>
-        <section class="hero">
-            <h1>Hi, I'm Adithya K Anil</h1>
-            <p>I am .....</p>
-            <a href="projects.html" class="btn">View My Work</a>
-        </section>
-
-        <section class="intro">
-            <h2>What I Do</h2>
-            <p>Welcome to my corner of the internet! Here you can find my latest projects and blog posts.</p>
-        </section>
-    </main>
-
-    <footer>
-        <p>&copy; 2026 Adithya K Anil. All rights reserved.</p>
-        <div class="socials">
-            <a href="#">LinkedIn</a> | <a href="#">GitHub</a>
+    <section class="intro">
+      <h2>TLDR About Me</h2>
+      <div class="intro-grid">
+        <div class="intro-col">
+          <span class="intro-label"># interests</span>
+          <ul class="intro-list">
+            <li>High Performance Computing</li>
+            <li>Machine Learning Research</li>
+            <li>Algorithms and Optimization</li>
+            <li>Combinatorial Optimization</li>
+          </ul>
         </div>
-    </footer>
+        <div class="intro-col">
+          <span class="intro-label"># skills</span>
+          <ul class="intro-list">
+            <li>Python, C, C++, Shell, LaTeX</li>
+            <li>Pytorch, CUDA, OpenMP, MPI</li>
+            <li>LangChain, LangGraph, DSPy</li>
+            <li>Git, Docker, Linux</li>
+          </ul>
+        </div>
+        <div class="intro-col">
+          <span class="intro-label"># courses</span>
+          <ul class="intro-list">
+            <li>Parallel Programming</li>
+            <li>Machine Learning</li>
+            <li>Algorithms &amp; Complexity</li>
+            <li>Probability &amp; Statistics</li>
+            <li>Optimization for ML</li>
+            <li>Matrix Theory</li>
+          </ul>
+        </div>
+        <div class="intro-col">
+          <span class="intro-label"># experience</span>
+          <ul class="intro-list">
+            <li>Technical Developer Intern at D.E Shaw Hyderabad (2026 Summer)</li>
+            <li>Research Intern at CAOS, IISc (2025 Summer)</li>
+            <li>Research Intern (Online) at NPCI (2025 Spring, Summer)</li>
+          </ul>
+          <div style="margin-top: 1.5rem;">
+            <a href="projects.html" class="btn">View more details &rarr;</a>
+          </div>
+        </div>
+        <div class="intro-col">
+          <span class="intro-label"># for fun</span>
+          <ul class="intro-list">
+            <li>Minecraft</li>
+            <li>Movies/Songs</li>
+            <li>Table Tennis, Basketball, Football</li>
+            <li>Competitive Programming</li>
+            <li>Ricing Linux / Vim </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
 
+  <footer>
+    <p>© 2026 Adithya K Anil</p>
+    <div class="socials">
+      <a href="https://www.linkedin.com/in/adithyakanil/" target="_blank">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+        </svg>
+        LinkedIn
+      </a>
+      <a href="https://github.com/adithyaka3" target="_blank">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </footer>
 </body>
+
 </html>

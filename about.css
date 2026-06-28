@@ -1,0 +1,206 @@
+/* =========================================
+   About Page
+   ========================================= */
+
+.about-main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.page-header {
+    padding: 4rem 0 3rem;
+}
+
+.page-header h1 {
+    font-size: 2rem;
+    font-weight: 500;
+    color: var(--accent);
+    margin: 0.75rem 0 0.5rem;
+    letter-spacing: -0.02em;
+}
+
+.page-subtitle {
+    color: var(--text-dim);
+    font-size: 0.85rem;
+}
+
+/* ── Sections ─────────────────────────────── */
+.about-section {
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 0;
+}
+
+.section-label {
+    font-size: 0.72rem;
+    color: var(--green);
+    letter-spacing: 0.12em;
+    text-transform: lowercase;
+    margin-bottom: 1.5rem;
+    font-weight: 400;
+}
+
+.section-desc {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    margin-bottom: 1.5rem;
+    max-width: 520px;
+}
+
+/* ── CV ───────────────────────────────────────── */
+.cv-actions {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.cv-btn {
+    display: inline-block;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 7px 18px;
+    text-decoration: none;
+    font-family: var(--font);
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.cv-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.cv-btn-dim {
+    color: var(--text-dim);
+    border-color: #1a1a1a;
+}
+
+.cv-btn-dim:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+
+/* ── Accordion ────────────────────────────── */
+.accordion {
+    border: 1px solid var(--border);
+    margin-bottom: 0.5rem;
+}
+
+.accordion[open] {
+    border-color: #333333;
+}
+
+.accordion-title {
+    list-style: none;
+    padding: 0.75rem 1rem;
+    font-size: 0.85rem;
+    color: var(--text);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    user-select: none;
+    transition: color 0.15s ease;
+}
+
+.accordion-title::-webkit-details-marker { display: none; }
+
+.accordion-title::before {
+    content: '▸';
+    color: var(--text-dim);
+    font-size: 0.7rem;
+    transition: transform 0.2s ease;
+    display: inline-block;
+}
+
+.accordion[open] > .accordion-title::before {
+    transform: rotate(90deg);
+    color: var(--green);
+}
+
+.accordion-title:hover {
+    color: var(--accent);
+}
+
+.accordion-list {
+    list-style: none;
+    padding: 0 1rem 1rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    border-top: 1px solid var(--border);
+    margin-top: 0;
+}
+
+.accordion-list li {
+    font-size: 0.82rem;
+    color: var(--text-dim);
+    padding: 0.3rem 0 0.3rem 1.1rem;
+    position: relative;
+}
+
+.accordion-list li::before {
+    content: '>';
+    position: absolute;
+    left: 0;
+    color: var(--border);
+    font-size: 0.82rem;
+}
+
+.accordion-list a {
+    color: var(--text-dim);
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.accordion-list a:hover {
+    color: var(--accent);
+}
+
+.aside {
+    color: var(--border);
+    font-size: 0.78rem;
+}
+
+/* ── Blog ─────────────────────────────────── */
+.blog-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.blog-entry {
+    display: grid;
+    grid-template-columns: 110px 1fr auto;
+    align-items: center;
+    gap: 1.2rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.blog-date {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+}
+
+.blog-title {
+    font-size: 0.88rem;
+    color: var(--text);
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.blog-title:hover {
+    color: var(--accent);
+}
+
+.blog-tag {
+    font-size: 0.7rem;
+    color: var(--green);
+    border: 1px solid #1a3a2a;
+    padding: 2px 8px;
+    white-space: nowrap;
+}
