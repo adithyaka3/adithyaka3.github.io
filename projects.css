@@ -1,346 +1,222 @@
-/* =========================================
-   Projects Page Styles
-   ========================================= */
-
-.projects-main {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 0 2rem;
-}
-
-/* Page header */
 .page-header {
-    padding: 5rem 0 3rem;
+    padding: 4rem 0 2.5rem;
     border-bottom: 1px solid var(--border);
+    margin-bottom: 2.5rem;
 }
 
-.page-header h1 {
-    font-size: 1.8rem;
-    font-weight: 500;
-    color: var(--accent);
-    margin: 1rem 0 0.6rem;
+.page-title {
+    font-size: 2.25rem;
+    font-weight: 650;
     letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+    color: var(--text);
 }
 
-.page-subtitle {
-    color: var(--text-dim);
-    font-size: 0.85rem;
+.page-desc {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    max-width: 520px;
 }
 
-/* Project list */
-.project-list {
-    padding: 2rem 0 4rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0;
+.section-block {
+    margin-bottom: 2.5rem;
 }
 
-/* Individual card */
-.project-card {
-    padding: 2rem 1rem;
-    margin: 0 -1rem;
-    border-radius: 8px;
-    border-bottom: 1px solid var(--border);
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0.75rem;
-    transition: background 0.15s ease;
-    cursor: default;
-}
-
-.project-card:first-child {
-    border-top: 1px solid var(--border);
-}
-
-.project-card:hover {
-    background: rgba(255, 255, 255, 0.02);
-}
-
-/* Meta row: index + status badge */
-.project-meta {
+.block-header {
+    margin-bottom: 1.25rem;
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: 0.75rem;
 }
 
-.project-index {
-    font-size: 0.7rem;
-    color: var(--text-dim);
-    letter-spacing: 0.1em;
-    font-weight: 500;
+.block-header::before {
+    content: '';
+    width: 3px;
+    height: 1rem;
+    background: var(--accent);
+    border-radius: 2px;
+    flex-shrink: 0;
 }
 
-/* Status badges */
-.project-status {
-    font-size: 0.65rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    padding: 2px 8px;
-    border: 1px solid;
-}
-
-.status-complete {
-    color: #4ade80;
-    border-color: #4ade8033;
-}
-
-.status-wip {
-    color: #facc15;
-    border-color: #facc1533;
-}
-
-.status-archive {
-    color: var(--text-dim);
-    border-color: var(--border);
-}
-
-/* Title */
-.project-title {
-    font-size: 1.1rem;
-    font-weight: 500;
-    color: var(--accent);
-    letter-spacing: -0.01em;
-    line-height: 1.3;
-}
-
-/* Description */
-.project-desc {
+.block-title {
     font-size: 0.85rem;
+    font-weight: 600;
     color: var(--text);
-    line-height: 1.8;
-    max-width: 640px;
-}
-
-/* Tags */
-.project-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-top: 0.25rem;
-}
-
-.tag {
-    font-size: 0.7rem;
-    color: var(--text-dim);
-    border: 1px solid var(--border);
-    padding: 2px 10px;
+    text-transform: uppercase;
     letter-spacing: 0.08em;
 }
 
-/* Links */
-.project-links {
-    display: flex;
-    gap: 1.5rem;
-    margin-top: 0.25rem;
-}
-
-.proj-link {
-    font-size: 0.78rem;
-    color: var(--text-dim);
-    text-decoration: none;
-    letter-spacing: 0.04em;
-    border-bottom: 1px solid transparent;
-    transition: color 0.15s ease, border-color 0.15s ease;
-}
-
-.proj-link:hover {
-    color: var(--accent);
-    border-bottom-color: var(--accent);
-}
-
-/* =========================================
-   Experience Section
-   ========================================= */
-
-/* Section intro tagline */
-.section-intro {
-    padding: 1.25rem 1rem 1.25rem 1.25rem;
-    border-left: 3px solid var(--green);
-    border-bottom: 1px solid var(--border);
-    margin-bottom: 0;
-    background: rgba(74, 222, 128, 0.07);
-    border-radius: 0 4px 4px 0;
-    margin-bottom: 0.5rem;
-}
-
-.section-intro-title {
-    font-size: 0.75rem;
-    font-weight: 700;
-    color: var(--green);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    margin-bottom: 0.4rem;
-}
-
-.section-intro-sub {
-    font-size: 0.83rem;
-    color: #94a3b8; /* slate-400 — clearly different from card text */
-    line-height: 1.7;
-    font-style: italic;
-}
-
-.exp-section {
-    padding: 2.5rem 0 1rem;
-    border-bottom: 1px solid var(--border);
-}
-
-.exp-section-label {
-    font-size: 1.25rem;
-    color: var(--green);
-    letter-spacing: 0.05em;
-    font-weight: 600;
-    margin-bottom: 1.5rem;
-}
-
 .exp-card {
-    padding: 1.5rem 0;
-    border-top: 1px solid var(--border);
+    padding: 1.25rem 0 1.25rem 1rem;
+    border-left: 2px solid var(--border);
+    margin-bottom: 1rem;
     display: grid;
-    gap: 0.6rem;
+    gap: 0.5rem;
+    transition: border-color 0.15s var(--ease-out);
 }
 
-.exp-meta {
+@media (hover: hover) and (pointer: fine) {
+    .exp-card:hover {
+        border-left-color: var(--accent);
+    }
+}
+
+.exp-top {
     display: flex;
     align-items: baseline;
     flex-wrap: wrap;
-    gap: 0.4rem 0.6rem;
+    gap: 0.3rem 0.5rem;
 }
 
-.exp-index {
-    font-size: 0.7rem;
-    color: var(--text-dim);
-    letter-spacing: 0.1em;
-    font-weight: 500;
-    margin-right: 0.25rem;
+.exp-date {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.02em;
 }
 
 .exp-role {
-    font-size: 0.95rem;
-    font-weight: 500;
-    color: var(--accent);
-}
-
-.exp-sep {
-    color: var(--text-dim);
-    font-size: 0.8rem;
-}
-
-.exp-org {
-    font-size: 0.85rem;
+    font-size: 1rem;
+    font-weight: 600;
     color: var(--text);
 }
 
-/* .exp-date and .project-date styles moved to Timeline section */
+.exp-sep {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+}
+
+.exp-org {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+}
 
 .exp-desc {
-    font-size: 0.84rem;
-    color: var(--text-dim);
-    line-height: 1.8;
-    max-width: 640px;
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    max-width: 600px;
 }
 
 .exp-tags {
     display: flex;
     flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+.tag {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-dim);
+    border: 1px solid var(--border);
+    padding: 2px 10px;
+    border-radius: 4px;
+}
+
+.project-card {
+    padding: 1.5rem 0 1.5rem 1rem;
+    border-left: 2px solid var(--border);
+    border-top: 1px solid var(--border);
+    display: grid;
     gap: 0.5rem;
-    margin-top: 0.15rem;
+    transition: border-color 0.15s var(--ease-out);
 }
 
-/* =========================================
-   Dropdown / Accordion Styles
-   ========================================= */
-
-.section-details {
-    margin-bottom: 2.5rem;
+.project-card:first-of-type {
+    border-top: none;
 }
 
-.section-summary {
-    cursor: pointer;
-    list-style: none;
+@media (hover: hover) and (pointer: fine) {
+    .project-card:hover {
+        border-left-color: var(--accent);
+    }
+}
+
+.project-top {
     display: flex;
     align-items: center;
-    padding: 1.25rem 1.5rem;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background-color: transparent;
-    transition: background-color 0.2s ease, border-radius 0.2s ease;
+    gap: 0.75rem;
 }
 
-.section-summary::-webkit-details-marker {
-    display: none;
-}
-
-.section-summary:hover {
-    background-color: rgba(255, 255, 255, 0.02);
-}
-
-.section-summary::after {
-    content: '+';
-    color: var(--text-dim);
-    font-size: 1.5rem;
-    font-weight: 300;
-}
-
-.section-details[open] .section-summary::after {
-    content: '−';
-}
-
-.section-details[open] .section-summary {
-    border-bottom: 1px solid transparent;
-    border-radius: 8px 8px 0 0;
-    background-color: var(--surface);
-}
-
-.section-details[open] > :not(summary) {
-    background-color: var(--surface);
-    border: 1px solid var(--border);
-    border-top: none;
-    border-radius: 0 0 8px 8px;
-    padding: 1.5rem;
-}
-
-/* =========================================
-   Timeline Graphic (Right side)
-   ========================================= */
-
-.exp-section, .project-list {
-    position: relative;
-    padding-right: 4rem; 
-}
-
-/* Single long line in green */
-.exp-section::before, .project-list::before {
-    content: '';
-    position: absolute;
-    right: 2rem;
-    top: 2rem;
-    bottom: 2rem;
-    width: 2px;
-    background: var(--green);
-    opacity: 0.4;
-    z-index: 1;
-}
-
-.exp-card, .project-card {
-    position: relative;
-}
-
-/* Professional marked years on the timeline */
-.exp-date, .project-date {
-    position: absolute;
-    right: -2rem; /* Centers on the line (which is 2rem from right edge) */
-    top: 1.5rem;
-    transform: translateX(50%);
-    background: var(--surface);
-    color: var(--green);
-    font-size: 0.75rem;
+.project-status {
+    font-size: 0.72rem;
     font-weight: 600;
-    letter-spacing: 0.05em;
-    padding: 0.2rem 0.5rem;
-    border: 1px solid rgba(74, 222, 128, 0.3); /* subtle green border */
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 2px 10px;
     border-radius: 4px;
-    z-index: 2;
-    margin: 0 !important;
+    border: 1px solid;
 }
 
-/* Timeline dot removed — year badge is the marker */
+.status-wip {
+    color: #fbbf24;
+    background: rgba(251, 191, 36, 0.08);
+    border-color: rgba(251, 191, 36, 0.2);
+}
+
+.status-complete {
+    color: #4ade80;
+    background: rgba(74, 222, 128, 0.08);
+    border-color: rgba(74, 222, 128, 0.2);
+}
+
+.project-date {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+}
+
+.project-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: -0.01em;
+}
+
+.project-desc {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    max-width: 600px;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+.project-links {
+    display: flex;
+    gap: 1.25rem;
+    margin-top: 0.25rem;
+}
+
+.project-link {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: color 0.15s var(--ease-out), border-color 0.15s var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .project-link:hover {
+        color: var(--accent);
+        border-bottom-color: var(--accent);
+    }
+}
+
+@media (max-width: 600px) {
+    .page-header {
+        padding: 2.5rem 0 2rem;
+    }
+
+    .page-title {
+        font-size: 1.6rem;
+    }
+
+    .exp-card, .project-card {
+        padding: 1rem 0 1rem 0.75rem;
+    }
+}

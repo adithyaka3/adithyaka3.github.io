@@ -1,222 +1,220 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta http-equiv="content-type" content="text/html; charset=UTF-8">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About — Adithya K Anil</title>
+  <title>About &mdash; Adithya K Anil</title>
   <meta name="description" content="About Adithya K Anil — courses, interests, and writing.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>λ</text></svg>">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="about.css">
 </head>
-
 <body>
+
+  <canvas id="particle-canvas"></canvas>
+  <div class="cursor-dot"></div>
+  <div class="cursor-trail"></div>
+
   <header>
     <nav>
-      <div class="logo">Adithya K Anil</div>
-      <ul>
+      <div class="nav-brand">a<span class="brand-accent">λ</span>il</div>
+      <button class="nav-toggle" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
         <li><a href="index.html">home</a></li>
-        <li><a href="projects.html">projects &amp; exp</a></li>
-        <li><a href="about.html" class="active">about</a></li>
+        <li><a href="projects.html">projects</a></li>
+        <li><a href="about.html">about</a></li>
         <li><a href="contact.html">contact</a></li>
       </ul>
     </nav>
   </header>
 
-  <main class="about-main">
+  <main>
+    <div class="container">
+      <section class="page-header reveal">
+        <p class="page-breadcrumb">
+          <span class="breadcrumb-sep">/</span> about
+        </p>
+        <h1 class="page-title">More about me</h1>
+        <p class="page-desc">Down the rabbit hole.</p>
+      </section>
 
-    <div class="page-header">
-      <p class="hero-label"># about</p>
-      <h1>More about me</h1>
-      <p class="page-subtitle">Down the rabbit hole</p>
+      <!-- CV / Resume -->
+      <section class="about-block reveal">
+        <div class="about-section">
+          <h2 class="about-label">CV / R&eacute;sum&eacute;</h2>
+          <div class="about-section-body">
+            <p class="about-desc">I keep an up-to-date CV. Feel free to take a look.</p>
+            <div class="cv-actions">
+              <a href="cv.pdf" class="btn btn-primary">View PDF &nearr;</a>
+              <a href="cv.pdf" download class="btn btn-ghost">Download &darr;</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Courses -->
+      <section class="about-block reveal">
+        <div class="about-section">
+          <h2 class="about-label">Courses</h2>
+          <div class="about-section-body about-grid">
+            <div class="about-card">
+              <h3 class="about-card-title">Mathematics</h3>
+              <ul class="about-card-list">
+                <li>Probability and Statistics</li>
+                <li>Random Processes</li>
+                <li>Optimization for Machine Learning</li>
+                <li>Matrix Theory</li>
+                <li>Linear Algebra</li>
+                <li>Discrete Mathematics</li>
+                <li>Algebraic Structures</li>
+                <li>Multivariable Calculus</li>
+                <li>Real Analysis</li>
+              </ul>
+            </div>
+            <div class="about-card">
+              <h3 class="about-card-title">Computer Science</h3>
+              <ul class="about-card-list">
+                <li>Compiler Design</li>
+                <li>Parallel Programming</li>
+                <li>Data Structures and Algorithms</li>
+                <li>Design and Analysis of Algorithms</li>
+                <li>AI, Data Science &amp; Machine Learning</li>
+                <li>Data Analytics</li>
+                <li>Automata Theory and Computability</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cool stuff I follow -->
+      <section class="about-block reveal">
+        <div class="about-section">
+          <h2 class="about-label">Cool stuff <br class="hide-mobile">I follow</h2>
+          <div class="about-section-body about-grid">
+            <div class="about-card">
+              <h3 class="about-card-title">YouTube Channels</h3>
+              <ul class="about-card-list">
+                <li><a href="https://www.youtube.com/@3blue1brown" target="_blank">3Blue1Brown &nearr;</a></li>
+                <li><a href="https://www.youtube.com/@Fireship" target="_blank">Fireship &nearr;</a></li>
+                <li><a href="https://www.youtube.com/@ThePrimeTimeagen" target="_blank">ThePrimeagen &nearr;</a></li>
+                <li><a href="https://www.youtube.com/@LowLevelLearning" target="_blank">Low Level Learning &nearr;</a></li>
+              </ul>
+            </div>
+            <div class="about-card">
+              <h3 class="about-card-title">Papers / Topics</h3>
+              <ul class="about-card-list">
+                <li>Distributed training and gradient compression</li>
+                <li>Combinatorial optimization heuristics</li>
+                <li>Graph algorithms at scale</li>
+                <li>Type theory and formal verification</li>
+              </ul>
+            </div>
+            <div class="about-card">
+              <h3 class="about-card-title">Linux Distros</h3>
+              <ul class="about-card-list about-card-list-dim">
+                <li>Ubuntu <span>&mdash; where it started</span></li>
+                <li>Arch Linux <span>&mdash; current daily driver</span></li>
+                <li>Fedora</li>
+                <li>Manjaro</li>
+                <li>NixOS <span>&mdash; briefly</span></li>
+              </ul>
+            </div>
+            <div class="about-card">
+              <h3 class="about-card-title">IDEs / Editors</h3>
+              <ul class="about-card-list about-card-list-dim">
+                <li>Neovim <span>&mdash; current, self-configured</span></li>
+                <li>VS Code</li>
+                <li>CLion</li>
+                <li>PyCharm</li>
+                <li>Emacs <span>&mdash; briefly</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hobbies -->
+      <section class="about-block reveal">
+        <div class="about-section">
+          <h2 class="about-label">Hobbies</h2>
+          <div class="about-section-body about-grid">
+            <div class="about-card">
+              <h3 class="about-card-title">Music</h3>
+              <ul class="about-card-list about-card-list-dim">
+                <li>Carnatic classical <span>&mdash; veena since childhood</span></li>
+                <li>Rock / Alt-rock</li>
+                <li>Lo-fi / Ambient <span>&mdash; coding fuel</span></li>
+                <li>Film scores</li>
+              </ul>
+            </div>
+            <div class="about-card">
+              <h3 class="about-card-title">Movies</h3>
+              <ul class="about-card-list about-card-list-dim">
+                <li>Interstellar</li>
+                <li>Arrival</li>
+                <li>The Social Network</li>
+                <li>Parasite</li>
+                <li>Dune</li>
+              </ul>
+            </div>
+            <div class="about-card">
+              <h3 class="about-card-title">Games</h3>
+              <ul class="about-card-list about-card-list-dim">
+                <li>Minecraft <span>&mdash; survival, redstone, modded</span></li>
+                <li>Chess <span>&mdash; lichess mostly</span></li>
+                <li>Valorant</li>
+                <li>Stardew Valley</li>
+                <li>Portal 2</li>
+              </ul>
+            </div>
+            <div class="about-card">
+              <h3 class="about-card-title">Sports</h3>
+              <ul class="about-card-list about-card-list-dim">
+                <li>Table Tennis <span>&mdash; competitive at college level</span></li>
+                <li>Basketball</li>
+                <li>Football <span>&mdash; watching and playing</span></li>
+                <li>Badminton</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Blog -->
+      <section class="about-block reveal" id="blog">
+        <div class="about-section">
+          <h2 class="about-label">Blog</h2>
+          <div class="about-section-body">
+            <p class="about-desc">Occasional writing on CS, math, and things I find interesting. Nothing published yet&mdash;posts on parallel algorithms, gradient compression, and MAVERIK are in progress.</p>
+            <div class="blog-placeholder">
+              <span class="blog-marker">coming soon</span>
+              <span class="blog-text">Posts in the works</span>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
-
-    <!-- ── CV ───────────────────────────────────────── -->
-    <section class="about-section cv-section">
-      <h2 class="section-label"># cv / résumé</h2>
-      <p class="section-desc">My CV is a work in progress. I'll update it as I go.</p>
-      <div class="cv-actions">
-        <a href="cv.pdf" target="_blank" class="cv-btn">View PDF ↗</a>
-        <a href="cv.pdf" download class="cv-btn cv-btn-dim">Download ↓</a>
-      </div>
-    </section>
-
-    <!-- ── COURSES ────────────────────────────────────── -->
-    <section class="about-section">
-      <h2 class="section-label"># courses</h2>
-
-      <details class="accordion">
-        <summary class="accordion-title">Mathematics</summary>
-        <ul class="accordion-list">
-          <li>Probability and Statistics</li>
-          <li>Random Processes</li>
-          <li>Optimization for Machine Learning</li>
-          <li>Matrix Theory</li>
-          <li>Linear Algebra</li>
-          <li>Discrete Mathematics</li>
-          <li>Algebraic Structures</li>
-          <li>Multivariable Calculus</li>
-          <li>Real Analysis</li>
-        </ul>
-      </details>
-
-      <details class="accordion">
-        <summary class="accordion-title">Computer Science</summary>
-        <ul class="accordion-list">
-          <li>Compiler Design</li>
-          <li>Parallel Programming</li>
-          <li>Data Structures and Algorithms</li>
-          <li>Design and Analysis of Algorithms</li>
-          <li>Artificial Intelligence, Data Science & Machine Learning</li>
-          <li>Data Analytics</li>
-          <li>Automata Theory and Computability</li>
-        </ul>
-      </details>
-    </section>
-
-    <!-- ── COOL STUFF I FOLLOW ────────────────────────── -->
-    <section class="about-section">
-      <h2 class="section-label"># Cool stuff</h2>
-
-      <details class="accordion">
-        <summary class="accordion-title">YouTube Channels</summary>
-        <ul class="accordion-list">
-          <li><a href="https://www.youtube.com/@3blue1brown" target="_blank">3Blue1Brown ↗</a></li>
-          <li><a href="https://www.youtube.com/@Fireship" target="_blank">Fireship ↗</a></li>
-          <li><a href="https://www.youtube.com/@ThePrimeTimeagen" target="_blank">ThePrimeagen ↗</a></li>
-          <li><a href="https://www.youtube.com/@LowLevelLearning" target="_blank">Low Level Learning ↗</a></li>
-        </ul>
-      </details>
-
-      <details class="accordion">
-        <summary class="accordion-title">Papers / Topics</summary>
-        <ul class="accordion-list">
-          <li>Distributed training &amp; gradient compression</li>
-          <li>Combinatorial optimization heuristics</li>
-          <li>Graph algorithms at scale</li>
-          <li>Type theory and formal verification</li>
-        </ul>
-      </details>
-
-      <details class="accordion">
-        <summary class="accordion-title">Linux Distros</summary>
-        <ul class="accordion-list">
-          <li>Ubuntu <span class="aside">— where it started</span></li>
-          <li>Arch Linux <span class="aside">— current daily driver</span></li>
-          <li>Fedora</li>
-          <li>Manjaro</li>
-          <li>NixOS <span class="aside">— briefly</span></li>
-        </ul>
-      </details>
-
-      <details class="accordion">
-        <summary class="accordion-title">IDEs / Editors</summary>
-        <ul class="accordion-list">
-          <li>Neovim <span class="aside">— current, self-configured</span></li>
-          <li>VS Code</li>
-          <li>CLion</li>
-          <li>PyCharm</li>
-          <li>Emacs <span class="aside">— briefly, ran away</span></li>
-        </ul>
-      </details>
-
-    </section>
-
-    <!-- ── HOBBIES ──────────────────────────────────────── -->
-    <section class="about-section">
-      <h2 class="section-label"># hobbies</h2>
-
-      <details class="accordion">
-        <summary class="accordion-title">Music</summary>
-        <ul class="accordion-list">
-          <li>Carnatic classical <span class="aside">— been playing veena since childhood</span></li>
-          <li>Rock / Alt-rock</li>
-          <li>Lo-fi / Ambient <span class="aside">— coding fuel</span></li>
-          <li>Film scores</li>
-        </ul>
-      </details>
-
-      <details class="accordion">
-        <summary class="accordion-title">Movies</summary>
-        <ul class="accordion-list">
-          <li>Interstellar</li>
-          <li>Arrival</li>
-          <li>The Social Network</li>
-          <li>Parasite</li>
-          <li>Dune</li>
-        </ul>
-      </details>
-
-      <details class="accordion">
-        <summary class="accordion-title">Games</summary>
-        <ul class="accordion-list">
-          <li>Minecraft <span class="aside">— survival, redstone, modded</span></li>
-          <li>Chess <span class="aside">— lichess mostly</span></li>
-          <li>Valorant</li>
-          <li>Stardew Valley</li>
-          <li>Portal 2</li>
-        </ul>
-      </details>
-
-      <details class="accordion">
-        <summary class="accordion-title">Sports</summary>
-        <ul class="accordion-list">
-          <li>Table Tennis <span class="aside">— competitive at college level</span></li>
-          <li>Basketball</li>
-          <li>Football <span class="aside">— watching &amp; playing</span></li>
-          <li>Badminton</li>
-        </ul>
-      </details>
-    </section>
-
-    <!-- ── BLOG ───────────────────────────────────────── -->
-    <section class="about-section" id="blog">
-      <h2 class="section-label"># blog</h2>
-      <p class="section-desc">Occasional writing — thoughts on CS, math, and things I find interesting.</p>
-
-      <div class="blog-list">
-
-        <!-- Add real posts here when ready -->
-        <article class="blog-entry">
-          <span class="blog-date">2026-03-27</span>
-          <a href="#" class="blog-title">This page is under construction — posts coming soon.</a>
-          <span class="blog-tag">meta</span>
-        </article>
-
-      </div>
-    </section>
-
   </main>
 
   <footer>
-    <p>© 2026 Adithya K Anil</p>
-    <div class="socials">
-      <a href="https://www.linkedin.com/in/adithyakanil/" target="_blank">
-        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-        LinkedIn
-      </a>
-      <a href="https://github.com/adithyaka3" target="_blank">
-        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-        GitHub
-      </a>
+    <div class="footer-inner">
+      <p>&copy; 2026 Adithya K Anil</p>
+      <span class="footer-tagline">// built with <span class="tagline-accent">lambda</span></span>
+      <div class="socials">
+        <a href="https://www.linkedin.com/in/adithyakanil/" target="_blank">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          LinkedIn
+        </a>
+        <a href="https://github.com/adithyaka3" target="_blank">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+          GitHub
+        </a>
+      </div>
     </div>
   </footer>
 
-  <script>
-    // Keep only one accordion open at a time within each section (optional UX)
-    document.querySelectorAll('.about-section').forEach(section => {
-      section.querySelectorAll('details').forEach(detail => {
-        detail.addEventListener('toggle', () => {
-          if (detail.open) {
-            section.querySelectorAll('details').forEach(other => {
-              if (other !== detail) other.open = false;
-            });
-          }
-        });
-      });
-    });
-  </script>
+  <script src="script.js"></script>
 </body>
-
 </html>
