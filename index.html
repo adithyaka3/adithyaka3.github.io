@@ -3,151 +3,286 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Adithya K Anil — Mathematics & Computer Science</title>
-  <meta name="description" content="Adithya K Anil — Mathematics and Computer Science at IISc. Building systems that scale and models that generalize.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>λ</text></svg>">
+  <title>Adithya K Anil — Mathematics &amp; Computer Science</title>
+  <meta name="description" content="Adithya K Anil — BTech in Mathematics and Computing at the Indian Institute of Science. Research interests: high-performance computing, machine learning, optimization.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%230f3057'>λ</text></svg>">
   <link rel="stylesheet" href="style.css">
+  <script>
+    (function () {
+      var stored = localStorage.getItem('theme');
+      var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    })();
+  </script>
 </head>
 <body>
 
-  <!-- Particle Background -->
-  <canvas id="particle-canvas"></canvas>
+  <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="5"/>
+      <line x1="12" y1="1" x2="12" y2="3"/>
+      <line x1="12" y1="21" x2="12" y2="23"/>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+      <line x1="1" y1="12" x2="3" y2="12"/>
+      <line x1="21" y1="12" x2="23" y2="12"/>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+    </svg>
+  </button>
 
-  <!-- Custom Cursor -->
-  <div class="cursor-dot"></div>
-  <div class="cursor-trail"></div>
-
-  <!-- Navigation -->
-  <header>
-    <nav>
-      <div class="nav-brand">a<span class="brand-accent">λ</span>il</div>
-      <button class="nav-toggle" aria-label="Toggle navigation menu">
-        <span></span><span></span><span></span>
-      </button>
-      <ul class="nav-links">
-        <li><a href="index.html">home</a></li>
-        <li><a href="projects.html">projects</a></li>
-        <li><a href="about.html">about</a></li>
-        <li><a href="contact.html">contact</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <main>
-    <div class="container">
-
-      <!-- Hero -->
-      <section class="hero" id="hero">
-        <div class="hero-badge">
-          <span class="badge-dot"></span>
-          open to opportunities
-        </div>
-        <h1>
-          Hi, I'm&nbsp;<span class="gradient-text">Adithya&nbsp;K&nbsp;Anil</span>
-        </h1>
-        <p class="hero-subtitle">
-          <span id="typewriter-text" data-phrases='["Building systems that scale and models that generalize.","High Performance Computing &bull; Machine Learning &bull; Optimization","\"I came. I Saw. I Compiled.\"","Creating bugs since EST 2021."]'></span>
-          <span class="typewriter-cursor" aria-hidden="true"></span>
-        </p>
-        <p class="hero-org">
-          Mathematics and Computer Science &nbsp;·&nbsp; <a href="https://www.iisc.ac.in/" target="_blank">Indian Institute of Science, Bangalore</a>
-        </p>
-        <p class="hero-desc">
-          I build systems that scale and models that generalize. My work spans high-performance computing, machine learning research, and combinatorial optimization. I've interned at D.E. Shaw, NPCI, and research labs at IISc.
-        </p>
-        <div class="hero-actions">
-          <a href="projects.html" class="btn btn-primary">View my work &rarr;</a>
-          <a href="about.html" class="btn btn-ghost">About me</a>
-        </div>
-        <div class="scroll-indicator">
-          <span>Scroll</span>
-          <div class="scroll-line"></div>
-        </div>
-      </section>
-
-      <!-- At a Glance -->
-      <section>
-        <div class="section-header reveal">
-          <span class="section-number">01</span>
-          <h2 class="section-title">at a glance</h2>
-          <div class="section-line"></div>
-        </div>
-        <div class="cards-grid">
-          <div class="card reveal" style="transition-delay: 0.05s;">
-            <span class="card-label"><span class="card-icon">&#9881;</span> interests</span>
-            <ul class="card-list">
-              <li>High Performance Computing</li>
-              <li>Machine Learning Research</li>
-              <li>Algorithms and Optimization</li>
-              <li>Combinatorial Optimization</li>
-            </ul>
-          </div>
-          <div class="card reveal" style="transition-delay: 0.1s;">
-            <span class="card-label"><span class="card-icon">&#60;&#47;&#62;</span> skills</span>
-            <ul class="card-list">
-              <li>Python, C, C++, Shell, LaTeX</li>
-              <li>PyTorch, CUDA, OpenMP, MPI</li>
-              <li>LangChain, LangGraph, DSPy</li>
-              <li>Git, Docker, Linux</li>
-            </ul>
-          </div>
-          <div class="card reveal" style="transition-delay: 0.15s;">
-            <span class="card-label"><span class="card-icon">&#9733;</span> experience</span>
-            <ul class="card-list card-list-secondary">
-              <li>Tech Dev Intern &mdash; D.E. Shaw (2026)</li>
-              <li>Research Intern &mdash; CAOS, IISc (2025)</li>
-              <li>Research Intern &mdash; NPCI (2025)</li>
-            </ul>
-            <a href="projects.html" class="text-link" style="margin-top: 0.75rem; display: inline-flex;">details &rarr;</a>
-          </div>
-          <div class="card reveal" style="transition-delay: 0.2s;">
-            <span class="card-label"><span class="card-icon">&#9776;</span> courses</span>
-            <ul class="card-list card-list-secondary">
-              <li>Parallel Programming</li>
-              <li>Machine Learning</li>
-              <li>Algorithms &amp; Complexity</li>
-              <li>Probability &amp; Statistics</li>
-              <li>Optimization for ML</li>
-              <li>Matrix Theory</li>
-            </ul>
-          </div>
-          <div class="card reveal" style="transition-delay: 0.25s;">
-            <span class="card-label"><span class="card-icon">&#9829;</span> for fun</span>
-            <ul class="card-list card-list-secondary">
-              <li>Minecraft (redstone, modded)</li>
-              <li>Movies and music</li>
-              <li>Table tennis, basketball</li>
-              <li>Competitive programming</li>
-              <li>Ricing Linux and Vim</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
+  <aside class="sidebar">
+    <div class="sidebar-head">
+      <span class="sidebar-name">Adithya K Anil</span>
     </div>
-  </main>
-
-  <!-- Footer -->
-  <footer>
-    <div class="footer-inner">
-      <p>&copy; 2026 Adithya K Anil</p>
-      <span class="footer-tagline">// built with <span class="tagline-accent">lambda</span></span>
-      <div class="socials">
-        <a href="https://www.linkedin.com/in/adithyakanil/" target="_blank">
-          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-          </svg>
-          LinkedIn
-        </a>
-        <a href="https://github.com/adithyaka3" target="_blank">
-          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <nav class="sidebar-nav">
+      <a href="#education" class="nav-link" data-section="education">Education</a>
+      <a href="#experience" class="nav-link" data-section="experience">Experience</a>
+      <a href="#projects" class="nav-link" data-section="projects">Projects</a>
+      <a href="#achievements" class="nav-link" data-section="achievements">Achievements</a>
+      <a href="#coursework" class="nav-link" data-section="coursework">Coursework</a>
+      <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="sidebar-socials">
+        <a href="https://github.com/adithyaka3" target="_blank" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
             <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
           </svg>
-          GitHub
+        </a>
+        <a href="https://www.linkedin.com/in/adithyakanil/" target="_blank" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+          </svg>
+        </a>
+        <a href="mailto:adithyaka@iisc.ac.in" aria-label="Email">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+          </svg>
         </a>
       </div>
+      <a href="cv.pdf" download class="sidebar-cv">CV (PDF)</a>
     </div>
-  </footer>
+  </aside>
+
+  <div class="main">
+    <div class="container">
+
+      <header class="site-header">
+        <h1 class="name">Adithya K Anil</h1>
+        <p class="title-line">BTech, Mathematics and Computing &middot; Indian Institute of Science, Bangalore (2023&ndash;2027)</p>
+        <p class="about-text">
+          I am an undergraduate student in Mathematics and Computing at IISc, Bangalore.
+          My interests span artificial intelligence and machine learning theory,
+          combinatorial optimization, and high-performance computing. I have interned at D.E. Shaw, the National Payments Corporation of
+          India (NPCI), and the Centre for Atmospheric and Oceanic Sciences at IISc.
+        </p>
+      </header>
+
+      <section class="section" id="education">
+        <h2 class="section-title">Education</h2>
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-org">Indian Institute of Science, Bangalore</span>
+            <span class="entry-date">2023&ndash;2027</span>
+          </div>
+          <div class="entry-detail">BTech in Mathematics and Computing &middot; CGPA 9.1/10</div>
+        </div>
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-org">Sri Chaitanya PU College, Bangalore</span>
+            <span class="entry-date">2021&ndash;2023</span>
+          </div>
+          <div class="entry-detail">Class XII, CBSE &middot; 96.0%</div>
+        </div>
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-org">Ryan International School, Bangalore</span>
+            <span class="entry-date">2010&ndash;2021</span>
+          </div>
+          <div class="entry-detail">Class X, ICSE &middot; 97.8%</div>
+        </div>
+      </section>
+
+      <section class="section" id="experience">
+        <h2 class="section-title">Experience</h2>
+
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-org">D.E. Shaw &amp; Co., Hyderabad</span>
+            <span class="entry-date">2026</span>
+          </div>
+          <div class="entry-detail">Technical Developer Intern (incoming)</div>
+          <ul class="entry-bullets">
+            <li>High-performance computing infrastructure and agentic AI systems using LangGraph within Apache Mesos environments.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-org">Centre for Atmospheric and Oceanic Sciences, IISc</span>
+            <span class="entry-date">May&ndash;Dec 2025</span>
+          </div>
+          <div class="entry-detail">Research Intern, under Prof. Ravi Nanjundiah</div>
+          <ul class="entry-bullets">
+            <li>Developed a foundation model for Indian summer monsoon prediction at seasonal scale using stacked autoencoders, regression, and decision trees (XGBoost, PyTorch, NetCDF).</li>
+            <li>Built robust regression models predicting annual Indian Summer Monsoon Rainfall within 5% variance of actual values.</li>
+            <li>Presented a research abstract and poster at the MSSRF Centenary Conference, 2025, in collaboration with ARTPARK, IISc.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-org">National Payments Corporation of India (NPCI)</span>
+            <span class="entry-date">Dec 2024&ndash;Aug 2025</span>
+          </div>
+          <div class="entry-detail">Research Intern</div>
+          <ul class="entry-bullets">
+            <li>Automated visualization generation from datasets using LIDA, DSPy, NLP techniques, and Hugging Face models, enabling hands-free data visualization.</li>
+            <li>Applied DSPy for prompt engineering experiments that improved LLM response quality.</li>
+            <li>Collaborated on building a natural-language-to-SQL code generation system.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="projects">
+        <h2 class="section-title">Projects</h2>
+
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-org">Packing Squares into Rectangles</span>
+            <span class="entry-date">2026<span class="ongoing">Ongoing</span></span>
+          </div>
+          <ul class="entry-bullets">
+            <li>Exact and heuristic approaches to the square packing problem using constraint programming, integer programming, and greedy heuristics; comparing solution quality and runtime.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-org">Parallelized Graph Coloring Algorithms</span>
+            <span class="entry-date">2026</span>
+          </div>
+          <ul class="entry-bullets">
+            <li>Exploring shared-memory and distributed parallelizations of greedy graph coloring; evaluating speedup and color-quality tradeoffs across OpenMP, CUDA, and MPI backends.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-org">MAVERIK &mdash; Multi-modal Analysis for Video Extraction, Retrieval, and Indexing with Knowledge</span>
+            <span class="entry-date">2025</span>
+          </div>
+          <ul class="entry-bullets">
+            <li>Built a multimodal search engine mapping natural language queries to specific video timestamps using YOLO, DeepSeek OCR, and Whisper for precise scene retrieval.</li>
+            <li>Developed a LangChain-based agent enabling complex reasoning for query-to-scene matching over video content.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-org">Conformal Prediction in Machine Learning</span>
+            <span class="entry-date">2025</span>
+          </div>
+          <ul class="entry-bullets">
+            <li>Obtained theoretical guarantees on ML model predictions (based on A.N. Angelopoulos et al.); analyzed multiple models at significance levels 0.01&ndash;0.5, achieving over 90% empirical coverage irrespective of the underlying algorithm.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-org">Power SGD in Distributed Machine Learning</span>
+            <span class="entry-date">2025</span>
+          </div>
+          <ul class="entry-bullets">
+            <li>Distributed deep learning with scalable gradient compression to reduce communication bottlenecks (based on Karimireddy et al.); implemented with Python multiprocessing, achieving &lt;5% communication error and 85% model accuracy.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="achievements">
+        <h2 class="section-title">Selected Achievements</h2>
+        <ul class="plain-list">
+          <li><strong>Rank 7</strong> &mdash; ICPC India Regionals</li>
+          <li><strong>Represented IISc</strong> &mdash; ICPC Asia West competition</li>
+          <li><strong>Presented a poster and research abstract</strong> &mdash; MSSRF Centenary Conference, 2025 (with ARTPARK, IISc)</li>
+          <li><strong>Certificate of Merit</strong> &mdash; IOQM (2022&ndash;23)</li>
+          <li><strong>JEE Advanced (2023)</strong> &mdash; AIR 550</li>
+          <li><strong>JEE Mains</strong> &mdash; Rank 1137</li>
+          <li><strong>KCET</strong> &mdash; Rank 13</li>
+        </ul>
+      </section>
+
+      <section class="section" id="coursework">
+        <h2 class="section-title">Coursework</h2>
+        <div class="two-col">
+          <div>
+            <h3 class="sub-heading">Mathematics</h3>
+            <ul class="plain-list">
+              <li>Real Analysis</li>
+              <li>Probability and Statistics</li>
+              <li>Random Processes</li>
+              <li>Concentration Inequalities<span class="ongoing">Ongoing</span></li>
+              <li>Matrix Theory</li>
+              <li>Linear Algebra</li>
+              <li>Discrete Mathematics</li>
+              <li>Topics in Combinatorial Optimization<span class="ongoing">Ongoing</span></li>
+              <li>Algebraic Structures</li>
+              <li>Multivariable Calculus</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="sub-heading">Computer Science</h3>
+            <ul class="plain-list">
+              <li>Compiler Design</li>
+              <li>Parallel Programming</li>
+              <li>Computer Systems</li>
+              <li>Systems for Machine Learning</li>
+              <li>Data Structures and Algorithms</li>
+              <li>Design and Analysis of Algorithms</li>
+              <li>Optimization for Machine Learning</li>
+              <li>Multi-Armed Bandits<span class="ongoing">Ongoing</span></li>
+              <li>Advanced Deep Representation Learning<span class="ongoing">Ongoing</span></li>
+              <li>AI, Data Science &amp; Machine Learning</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="contact">
+        <h2 class="section-title">Contact</h2>
+        <p class="contact-line">
+          <a href="mailto:adithyaka@iisc.ac.in">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="icon">
+              <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+            </svg>
+            adithyaka@iisc.ac.in
+          </a>
+          <a href="https://github.com/adithyaka3" target="_blank">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="icon">
+              <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+            </svg>
+            GitHub
+          </a>
+          <a href="https://www.linkedin.com/in/adithyakanil/" target="_blank">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="icon">
+              <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+            </svg>
+            LinkedIn
+          </a>
+        </p>
+        <p class="muted">Bangalore, India</p>
+      </section>
+
+      <footer class="site-footer">
+        <p>&copy; 2026 Adithya K Anil</p>
+      </footer>
+
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
