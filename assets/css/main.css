@@ -1,0 +1,743 @@
+/* ==========================================================================
+   Site styles. Plain CSS, no build step.
+   Colours are defined once as custom properties; the dark theme only
+   overrides those properties.
+   ========================================================================== */
+
+:root {
+  --bg: #fcfcfb;
+  --text: #1c1d20;
+  --muted: #555d69;
+  --faint: #8f97a2;
+  --rule: #e2e5e9;
+  --surface: #f2f3f5;
+  --link: #1a4f8f;
+  --link-hover: #0d3566;
+  --underline: rgba(26, 79, 143, 0.3);
+  --motif-ink: rgba(26, 79, 143, 0.1);
+
+  --serif: "Literata", Charter, "Bitstream Charter", "Iowan Old Style", Georgia, Cambria, serif;
+  --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  --text-size: 1.0625rem;
+  --leading: 1.65;
+  --width: 42.5rem;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #131518;
+  --text: #e4e6e9;
+  --muted: #9ea6b1;
+  --faint: #6b727c;
+  --rule: #2a2e35;
+  --surface: #1b1e23;
+  --link: #8fb8ee;
+  --link-hover: #b9d3f6;
+  --underline: rgba(143, 184, 238, 0.35);
+  --motif-ink: rgba(143, 184, 238, 0.08);
+  color-scheme: dark;
+}
+
+/* Wider screens: a slightly larger text size keeps lines near 70 characters. */
+@media (min-width: 48rem) {
+  :root {
+    --text-size: 1.125rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Base
+   -------------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--serif);
+  font-size: var(--text-size);
+  line-height: var(--leading);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-color: var(--underline);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--link-hover);
+  text-decoration-color: currentColor;
+}
+
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 0;
+}
+
+h1 {
+  font-size: 2.25rem;
+  letter-spacing: -0.015em;
+}
+
+h2 {
+  font-size: 1.45rem;
+  letter-spacing: -0.005em;
+  margin: 2.75rem 0 1rem;
+}
+
+h3 {
+  font-size: 1.15rem;
+  margin: 1.9rem 0 0.25rem;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+ul,
+ol {
+  margin: 0 0 1rem;
+  padding-left: 1.3rem;
+}
+
+li {
+  margin: 0.45rem 0;
+}
+
+li::marker {
+  color: var(--faint);
+}
+
+strong {
+  font-weight: 600;
+}
+
+pre,
+code {
+  font-family: var(--mono);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--width);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.skip-link {
+  position: absolute;
+  top: -4rem;
+  left: 0.75rem;
+  z-index: 10;
+  padding: 0.4rem 0.8rem;
+  font-family: var(--sans);
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+/* --------------------------------------------------------------------------
+   Background motif
+   A hairline drawing of the smallest perfect squared square (Duijvestijn,
+   1978): a 112 x 112 square packed with 21 smaller squares, no two the same
+   size. The tile holds it and its three rotations, at 2px per unit. It sits
+   behind the header and fades out above the text, so running text always
+   sits on the plain background. The drawing is a mask, so each theme only
+   sets --motif-ink.
+   -------------------------------------------------------------------------- */
+
+:root {
+  --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-0.25 -0.25 224 224'%3E%3Cpath id='q' d='M0 0h112M85 27h27M50 35h43M82 46h30M0 50h65M63 52h25M54 59h16M70 70h42M29 75h41M0 79h33M0 112h112M0 0v112M29 50v29M33 75v37M50 0v50M54 50v25M63 50v9M65 35v17M70 52v60M82 35v17M85 0v35M88 46v24M93 27v19M112 0v112' fill='none' stroke='%23000' stroke-width='0.5' shape-rendering='crispEdges'/%3E%3Cuse href='%23q' transform='translate(112 0) rotate(90 56 56)'/%3E%3Cuse href='%23q' transform='translate(0 112) rotate(270 56 56)'/%3E%3Cuse href='%23q' transform='translate(112 112) rotate(180 56 56)'/%3E%3C/svg%3E");
+  --motif-size: 448px;
+  --motif-height: 13rem;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: var(--motif-height);
+  pointer-events: none;
+  background-image: linear-gradient(var(--motif-ink), transparent);
+  -webkit-mask: var(--motif) 50% 0 / var(--motif-size) repeat;
+  mask: var(--motif) 50% 0 / var(--motif-size) repeat;
+}
+
+@media (forced-colors: active), (prefers-contrast: more) {
+  body::before {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Header and navigation
+   -------------------------------------------------------------------------- */
+
+.site-header {
+  border-bottom: 1px solid var(--rule);
+}
+
+.site-header .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  padding-block: 0.95rem;
+}
+
+.site-title {
+  margin-right: auto;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.site-title:hover {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav li {
+  margin: 0;
+}
+
+.site-nav a {
+  display: block;
+  padding: 0.15rem 0;
+  font-family: var(--sans);
+  font-size: 0.94rem;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+.site-nav a:hover {
+  color: var(--text);
+}
+
+.site-nav a[aria-current="page"] {
+  color: var(--text);
+  border-bottom-color: var(--link);
+}
+
+.theme-toggle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  color: var(--muted);
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  color: var(--text);
+  border-color: var(--muted);
+}
+
+.theme-toggle svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.theme-toggle .icon-sun,
+[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+
+[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
+}
+
+/* Phones: name and theme toggle on the first row, links spread across the second. */
+@media (max-width: 40rem) {
+  .site-header .container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "title toggle"
+      "nav nav";
+    row-gap: 0.55rem;
+  }
+
+  .site-title {
+    grid-area: title;
+    margin-right: 0;
+  }
+
+  .theme-toggle {
+    grid-area: toggle;
+  }
+
+  .site-nav {
+    grid-area: nav;
+  }
+
+  .site-nav ul {
+    justify-content: space-between;
+    column-gap: 0.75rem;
+  }
+
+  .site-nav a {
+    font-size: 0.93rem;
+  }
+}
+
+/* Very narrow phones (320px): keep all five links on one row. */
+@media (max-width: 22.5rem) {
+  .site-nav ul {
+    column-gap: 0.5rem;
+  }
+
+  .site-nav a {
+    font-size: 0.88rem;
+    letter-spacing: 0;
+  }
+}
+
+/* Windows high-contrast mode: only the current page keeps its underline. */
+@media (forced-colors: active) {
+  .site-nav a {
+    border-bottom-color: Canvas;
+  }
+
+  .site-nav a[aria-current="page"] {
+    border-bottom-color: CanvasText;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Main content
+   -------------------------------------------------------------------------- */
+
+main {
+  flex: 1 0 auto;
+  padding-block: 2.75rem 4rem;
+}
+
+.page-header {
+  margin-bottom: 1.75rem;
+}
+
+.page-content > h2:first-child {
+  margin-top: 0;
+}
+
+.page-content h2 + .meta {
+  margin-top: -0.6rem;
+}
+
+.page-content h2 + h3 {
+  margin-top: 0.75rem;
+}
+
+.lead {
+  color: var(--muted);
+}
+
+.meta {
+  margin: 0.15rem 0 0.9rem;
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.page-content > ul > li {
+  margin: 0.8rem 0;
+}
+
+.page-content li > p:last-child {
+  margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Lists of results (Research page)
+   A Markdown definition list: the problem on one line, then a ": " line for
+   the result and a second ": " line, shown in grey, for how it was obtained.
+   -------------------------------------------------------------------------- */
+
+.page-content dl {
+  margin: 0.75rem 0 1rem;
+}
+
+.page-content dt {
+  margin-top: 1.15rem;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.page-content dt:first-child {
+  margin-top: 0;
+}
+
+.page-content dd {
+  margin: 0.1rem 0 0;
+}
+
+.page-content dd + dd {
+  color: var(--muted);
+}
+
+/* --------------------------------------------------------------------------
+   About page
+   -------------------------------------------------------------------------- */
+
+.profile::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+.profile-photo {
+  float: right;
+  width: 10rem;
+  margin: 0.35rem 0 1rem 2rem;
+  border-radius: 6px;
+}
+
+.profile-name {
+  font-size: 2.4rem;
+  margin-bottom: 0.45rem;
+}
+
+.profile-role {
+  margin-bottom: 0.85rem;
+  font-family: var(--sans);
+  font-size: 1.04rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.profile-role a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.profile-role a:hover {
+  color: var(--link);
+  text-decoration: underline;
+}
+
+.profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0 0 1.75rem;
+  padding: 0;
+  list-style: none;
+  font-family: var(--sans);
+  font-size: 0.98rem;
+}
+
+.profile-links li {
+  margin: 0;
+}
+
+.profile-links a {
+  text-decoration: none;
+}
+
+.profile-links a:hover {
+  text-decoration: underline;
+}
+
+/* News and honors: a date column next to the text. */
+.dated-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dated-list li {
+  display: grid;
+  grid-template-columns: 5.25rem minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 1.25rem;
+  margin: 0 0 0.7rem;
+}
+
+.dated-list-date {
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.more {
+  font-family: var(--sans);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 34rem) {
+  .profile-photo {
+    float: none;
+    display: block;
+    width: 8rem;
+    margin: 0 0 1.25rem;
+  }
+
+  .profile-name {
+    font-size: 2.05rem;
+  }
+
+  .dated-list li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Publications
+   -------------------------------------------------------------------------- */
+
+.pubs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pub {
+  margin: 0 0 1.5rem;
+}
+
+.pub-title {
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.pub-title a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.pub-title a:hover {
+  color: var(--link);
+  text-decoration: underline;
+}
+
+.pub-authors,
+.pub-venue,
+.pub-note {
+  margin-top: 0.1rem;
+  line-height: 1.5;
+}
+
+.pub-me {
+  font-weight: 600;
+}
+
+.pub-year {
+  font-weight: 400;
+}
+
+.pub-venue,
+.pub-note {
+  color: var(--muted);
+}
+
+.pub-venue a {
+  color: inherit;
+}
+
+.pub-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+
+.pub-links details {
+  min-width: 0;
+}
+
+.pub-links summary {
+  display: block;
+  width: max-content;
+}
+
+.pub-links > a,
+.pub-links summary {
+  padding: 0.05rem 0.55rem;
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.6;
+  color: var(--muted);
+  text-decoration: none;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.pub-links > a:hover,
+.pub-links summary:hover,
+.pub-links details[open] > summary {
+  color: var(--link);
+  border-color: var(--link);
+  text-decoration: none;
+}
+
+.pub-links summary {
+  list-style: none;
+}
+
+.pub-links summary::-webkit-details-marker {
+  display: none;
+}
+
+.pub-links details[open] {
+  flex-basis: 100%;
+}
+
+.pub-detail {
+  margin-top: 0.5rem;
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+  background: var(--surface);
+  border-radius: 6px;
+}
+
+.pub-detail > :last-child {
+  margin-bottom: 0;
+}
+
+.pub-detail pre {
+  margin: 0;
+  overflow-x: auto;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+
+.site-footer {
+  border-top: 1px solid var(--rule);
+  font-family: var(--sans);
+  font-size: 0.86rem;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+}
+
+.site-footer .container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding-block: 1.5rem 2rem;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Print
+   -------------------------------------------------------------------------- */
+
+@media print {
+  :root,
+  [data-theme="dark"] {
+    --bg: #ffffff;
+    --text: #000000;
+    --muted: #444444;
+    --rule: #cccccc;
+    --link: #000000;
+    color-scheme: light;
+  }
+
+  body::before,
+  .site-header,
+  .site-footer,
+  .skip-link {
+    display: none !important;
+  }
+
+  body {
+    font-size: 11pt;
+  }
+
+  main {
+    padding: 0;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  .meta {
+    break-after: avoid;
+  }
+
+  li,
+  .pub {
+    break-inside: avoid;
+  }
+}

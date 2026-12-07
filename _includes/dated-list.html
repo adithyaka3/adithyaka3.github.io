@@ -1,0 +1,8 @@
+  <ul class="dated-list">
+    {%- for item in include.items %}
+    <li>
+      <span class="dated-list-date">{{ item.date }}</span>
+      <span>{{ item.text | markdownify | remove: "<p>" | remove: "</p>" | strip }}</span>
+    </li>
+    {%- endfor %}
+  </ul>

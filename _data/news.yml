@@ -1,0 +1,20 @@
+# News items on the About page, newest first. `date` is shown as written;
+# `text` can use Markdown, e.g. [link text](https://...).
+#
+# YAML tip: if a value contains ": " or starts with [ { * & ! | > % @ or a
+# quote, wrap it in double quotes or write it on the following lines after
+# `>-` (as in the first item). Otherwise the GitHub Pages build fails.
+
+- date: Nov 2026
+  text: >-
+    Poster on online covering of the unit cube by cubes accepted at the
+    [Workshop on Recent Advances in Algorithms](https://web.iitd.ac.in/~keerti/algo-fsttcs2026/)
+    (IIT&nbsp;Delhi, December&nbsp;14&#8288;–&#8288;15), affiliated with [FSTTCS&nbsp;2026](https://www.fsttcs.org.in/2026/).
+
+- date: Aug 2026
+  text: Teaching assistant for E0&nbsp;225, Design and Analysis of Algorithms, at IISc (Autumn 2026).
+
+- date: Aug 2025
+  text: >-
+    Presented a poster on monsoon rainfall prediction at the M.&nbsp;S.&nbsp;Swaminathan
+    Centenary International Conference in New Delhi.

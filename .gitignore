@@ -1,0 +1,11 @@
+_site/
+.sass-cache/
+.jekyll-cache/
+.jekyll-metadata
+.bundle/
+vendor/
+Gemfile.lock
+
+# Old CV drafts; kept locally, not published.
+CV1_contents.pdf
+CV1_contents.docx

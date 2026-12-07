@@ -1,0 +1,50 @@
+{%- assign pub = include.pub -%}
+{%- capture venue -%}
+  {%- if pub.venue_url -%}<a href="{{ pub.venue_url }}">{{ pub.venue }}</a>{%- else -%}{{ pub.venue }}{%- endif -%}
+{%- endcapture -%}
+<li class="pub">
+  {%- if pub.title %}
+  <div class="pub-title">
+    {%- if pub.url -%}<a href="{{ pub.url | relative_url }}">{{ pub.title }}</a>{%- else -%}{{ pub.title }}{%- endif -%}
+  </div>
+  {%- if pub.authors %}
+  {%- capture me %}<span class="pub-me">{{ site.author.name }}</span>{% endcapture %}
+  <div class="pub-authors">{{ pub.authors | replace: site.author.name, me }}</div>
+  {%- endif %}
+  {%- if pub.venue or pub.year %}
+  <div class="pub-venue">
+    {%- if pub.venue %}<em>{{ venue }}</em>{% endif -%}
+    {%- if pub.venue and pub.year %}, {% endif -%}
+    {{- pub.year -}}
+  </div>
+  {%- endif %}
+  {%- else %}
+  {%- comment %} No title yet (e.g. a poster whose exact title is still to be added): lead with the venue. {% endcomment %}
+  <div class="pub-title">
+    {{- venue -}}
+    {%- if pub.venue and pub.year %}<span class="pub-year">, {{ pub.year }}</span>{% elsif pub.year %}{{ pub.year }}{% endif -%}
+  </div>
+  {%- endif %}
+  {%- if pub.note %}
+  <div class="pub-note">{{ pub.note | markdownify | remove: "<p>" | remove: "</p>" | strip }}</div>
+  {%- endif %}
+  {%- if pub.links or pub.abstract or pub.bibtex %}
+  <div class="pub-links">
+    {%- for link in pub.links %}
+    <a href="{{ link[1] | relative_url }}">{{ link[0] }}</a>
+    {%- endfor %}
+    {%- if pub.abstract %}
+    <details>
+      <summary>Abstract</summary>
+      <div class="pub-detail">{{ pub.abstract | markdownify }}</div>
+    </details>
+    {%- endif %}
+    {%- if pub.bibtex %}
+    <details>
+      <summary>BibTeX</summary>
+      <div class="pub-detail"><pre>{{ pub.bibtex | strip | escape }}</pre></div>
+    </details>
+    {%- endif %}
+  </div>
+  {%- endif %}
+</li>

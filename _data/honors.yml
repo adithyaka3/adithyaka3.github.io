@@ -1,0 +1,11 @@
+# Honors on the About page, newest first. Same format as news.yml
+# (values containing ": " must be in double quotes).
+
+- date: "2026"
+  text: "ICPC: team ranked 7th at the Chennai regional and 34th in Asia West."
+
+- date: "2023"
+  text: "JEE Advanced: All India Rank 550."
+
+- date: "2022–23"
+  text: "Certificate of Merit, Indian Olympiad Qualifier in Mathematics."

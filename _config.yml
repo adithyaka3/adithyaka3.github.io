@@ -1,0 +1,80 @@
+# -----------------------------------------------------------------------------
+# Site settings. Most day-to-day edits happen in _data/ (news, publications)
+# and in the page files (index.md, research.md, teaching.md).
+# Restart `jekyll serve` after editing this file; it is not reloaded live.
+# -----------------------------------------------------------------------------
+
+title: Adithya K Anil
+tagline: Mathematics and Computing, Indian Institute of Science
+description: >-
+  Adithya K Anil is a final-year B.Tech. student in Mathematics and Computing at
+  the Indian Institute of Science, working on online algorithms, geometric packing
+  and covering, and multi-armed bandits.
+url: https://adithyaka3.github.io
+baseurl: ""
+lang: en
+timezone: Asia/Kolkata
+
+author:
+  name: Adithya K Anil
+  email: adithyaka@iisc.ac.in
+
+# Shown under your name on the About page.
+position: B.Tech. student, Mathematics and Computing (2023–2027)
+affiliation: Indian Institute of Science, Bengaluru
+affiliation_url: https://iisc.ac.in/
+
+# Profile photo (optional). Add a roughly square image, e.g. assets/img/profile.jpg,
+# then uncomment the next line.
+# photo: /assets/img/profile.jpg
+
+# Links shown under your name. Leave a value empty to hide that link.
+links:
+  email: adithyaka@iisc.ac.in
+  cv: /cv.pdf
+  scholar:        # Google Scholar user id (the part after "user=" in your profile URL)
+  dblp:           # full DBLP URL, e.g. https://dblp.org/pid/123/4567.html
+  orcid:          # e.g. 0000-0002-1825-0097
+  github: adithyaka3
+  linkedin: adithyakanil
+
+# Top navigation, in order. `new_tab: true` opens that link in a new tab.
+navigation:
+  - title: About
+    url: /
+  - title: Research
+    url: /research/
+  - title: Publications
+    url: /publications/
+  - title: Teaching
+    url: /teaching/
+  - title: CV
+    url: /cv.pdf
+    new_tab: true
+
+# -----------------------------------------------------------------------------
+# Build settings (GitHub Pages builds this with Jekyll 3.10; only use plugins
+# from https://pages.github.com/versions/).
+# -----------------------------------------------------------------------------
+
+# No remote theme: all layouts and styles are in this repository. (Without this
+# line GitHub Pages applies its default "Primer" theme on top.)
+theme: null
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules
+  - CV1_contents.pdf
+  - CV1_contents.docx

@@ -1,0 +1,48 @@
+---
+layout: page
+title: Publications
+permalink: /publications/
+# Section order on this page. Entries come from _data/publications.yml and are
+# grouped by their `type`; empty sections are not shown, and entries with any
+# other type are listed under "Other".
+sections:
+  - type: paper
+    heading: Papers
+  - type: preprint
+    heading: Preprints
+  - type: manuscript
+    heading: Manuscripts in preparation
+  - type: poster
+    heading: Posters
+  - type: talk
+    heading: Talks
+---
+<p class="lead">Ongoing work is described on the <a href="{{ '/research/' | relative_url }}">Research</a> page.</p>
+{%- assign total = site.data.publications.size | default: 0 %}
+{%- if total == 0 %}
+<p>Nothing here yet.</p>
+{%- endif %}
+{%- for section in page.sections %}
+  {%- assign items = site.data.publications | where: "type", section.type %}
+  {%- if items.size > 0 %}
+<section class="pub-section">
+  <h2>{{ section.heading }}</h2>
+  <ul class="pubs">
+    {%- for pub in items %}
+{% include publication.html pub=pub %}
+    {%- endfor %}
+  </ul>
+</section>
+  {%- endif %}
+{%- endfor %}
+{%- assign known = page.sections | map: "type" %}
+{%- capture others %}{% for pub in site.data.publications %}{% unless known contains pub.type %}{% include publication.html pub=pub %}{% endunless %}{% endfor %}{% endcapture %}
+{%- assign others = others | strip %}
+{%- if others != "" %}
+<section class="pub-section">
+  <h2>Other</h2>
+  <ul class="pubs">
+{{ others }}
+  </ul>
+</section>
+{%- endif %}

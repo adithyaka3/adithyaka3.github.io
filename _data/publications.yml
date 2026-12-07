@@ -1,0 +1,55 @@
+# Publications, preprints, posters and talks. Add new entries at the TOP of
+# this file (newest first); the Publications page groups them by `type`.
+#
+#   type:      paper | preprint | manuscript | poster | talk
+#   title:     Title. If an entry has no title yet, it is shown led by its venue.
+#   authors:   "Author One, Adithya K Anil, and Author Three"  (your name is bolded)
+#   venue:     Conference, journal or workshop
+#   venue_url: Optional link for the venue
+#   year:      2027  (any text, e.g. "December 2026")
+#   note:      Optional extra line; Markdown allowed (e.g. "Best paper award")
+#   url:       Optional link for the title
+#   selected:  true  ->  also listed under "Selected publications" on the About page
+#   links:     Buttons shown under the entry, as "Label: URL" pairs, e.g.
+#                arXiv: https://arxiv.org/abs/2601.01234
+#                PDF: /assets/papers/my-paper.pdf
+#                Code: https://github.com/...
+#   abstract:  Optional; shown in a collapsible box
+#   bibtex: |  Optional; shown in a collapsible box
+#     @inproceedings{...}
+#
+# YAML tip: put a value in double quotes if it contains ": " or starts with
+# [ { * & ! | > % @ (e.g. title: "Online covering: a tight bound"); otherwise
+# the GitHub Pages build fails. Math is not typeset, so write it in Unicode,
+# e.g. O(√n), Θ(log n), (1+ε).
+#
+# Example (copy, uncomment and edit):
+#
+# - type: paper
+#   title: "Title of the paper"
+#   authors: "Author One, Adithya K Anil, and Author Two"
+#   venue: "Name of the Conference (ABBR)"
+#   year: 2027
+#   selected: true
+#   links:
+#     arXiv: https://arxiv.org/abs/...
+#     PDF: /assets/papers/paper.pdf
+#   bibtex: |
+#     @inproceedings{key,
+#       title  = {Title of the paper},
+#       author = {One, Author and Anil, Adithya K and Two, Author},
+#       year   = {2027},
+#     }
+
+# TODO: add `title:` (the poster's exact title) and `authors:` (in poster order).
+- type: poster
+  venue: Workshop on Recent Advances in Algorithms (affiliated with FSTTCS&nbsp;2026), IIT&nbsp;Delhi
+  venue_url: https://web.iitd.ac.in/~keerti/algo-fsttcs2026/
+  year: December&nbsp;2026
+  note: Poster on online covering of the unit cube by cubes (joint work). Manuscript in preparation.
+
+# TODO: add `title:` (the poster's exact title) and `authors:` (in poster order).
+- type: poster
+  venue: M.&nbsp;S.&nbsp;Swaminathan Centenary International Conference (MSSRF), New Delhi
+  year: August&nbsp;2025
+  note: Poster on seasonal prediction of Indian summer monsoon rainfall, with collaborators at ARTPARK, IISc.

@@ -1,0 +1,44 @@
+---
+layout: default
+---
+<article class="profile">
+  {%- if site.photo %}
+  <img class="profile-photo" src="{{ site.photo | relative_url }}" alt="Photo of {{ site.author.name }}">
+  {%- endif %}
+  <h1 class="profile-name">{{ site.author.name }}</h1>
+  <p class="profile-role">
+    {{ site.position }}<br>
+    {% if site.affiliation_url %}<a href="{{ site.affiliation_url }}">{{ site.affiliation }}</a>{% else %}{{ site.affiliation }}{% endif %}
+  </p>
+{% include profile-links.html %}
+  <div class="profile-bio">
+{{ content }}
+  </div>
+</article>
+
+{%- if site.data.news and site.data.news.size > 0 %}
+<section class="home-section" aria-labelledby="news-heading">
+  <h2 id="news-heading">News</h2>
+{% include dated-list.html items=site.data.news %}
+</section>
+{%- endif %}
+
+{%- assign selected = site.data.publications | where: "selected", true %}
+{%- if selected.size > 0 %}
+<section class="home-section" aria-labelledby="selected-heading">
+  <h2 id="selected-heading">Selected publications</h2>
+  <ul class="pubs">
+    {%- for pub in selected %}
+{% include publication.html pub=pub %}
+    {%- endfor %}
+  </ul>
+  <p class="more"><a href="{{ '/publications/' | relative_url }}">All publications</a></p>
+</section>
+{%- endif %}
+
+{%- if site.data.honors and site.data.honors.size > 0 %}
+<section class="home-section" aria-labelledby="honors-heading">
+  <h2 id="honors-heading">Honors</h2>
+{% include dated-list.html items=site.data.honors %}
+</section>
+{%- endif %}
