@@ -5,16 +5,21 @@
    ========================================================================== */
 
 :root {
-  --bg: #fcfcfb;
+  --bg: #e1e7ec;
   --text: #1c1d20;
-  --muted: #555d69;
-  --faint: #8f97a2;
-  --rule: #e2e5e9;
-  --surface: #f2f3f5;
+  --muted: #4f5866;
+  --faint: #7f8995;
+  --rule: #d3dbe2;
+  --surface: #edf1f4;
+  --card: #fbfcfd;
+  --card-border: #d3dbe2;
+  --card-shadow: 0 1px 2px rgba(22, 40, 60, 0.05), 0 6px 20px rgba(22, 40, 60, 0.05);
   --link: #1a4f8f;
   --link-hover: #0d3566;
   --underline: rgba(26, 79, 143, 0.3);
-  --motif-ink: rgba(26, 79, 143, 0.1);
+  --fog: 255, 255, 255;
+  --chart-was: #98aecb;
+  --chart-now: #1a4f8f;
 
   --serif: "Literata", Charter, "Bitstream Charter", "Iowan Old Style", Georgia, Cambria, serif;
   --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -27,16 +32,21 @@
 }
 
 [data-theme="dark"] {
-  --bg: #131518;
-  --text: #e4e6e9;
-  --muted: #9ea6b1;
-  --faint: #6b727c;
-  --rule: #2a2e35;
-  --surface: #1b1e23;
+  --bg: #0c1524;
+  --text: #e3e9f1;
+  --muted: #9cadc4;
+  --faint: #62758e;
+  --rule: #22324a;
+  --surface: #182742;
+  --card: #13203a;
+  --card-border: #1f2f49;
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 6px 20px rgba(0, 0, 0, 0.2);
   --link: #8fb8ee;
   --link-hover: #b9d3f6;
   --underline: rgba(143, 184, 238, 0.35);
-  --motif-ink: rgba(143, 184, 238, 0.08);
+  --fog: 92, 130, 182;
+  --chart-was: #4a6386;
+  --chart-now: #8fb8ee;
   color-scheme: dark;
 }
 
@@ -175,31 +185,35 @@ code {
 }
 
 /* --------------------------------------------------------------------------
-   Background motif
-   A hairline drawing of the smallest perfect squared square (Duijvestijn,
-   1978): a 112 x 112 square packed with 21 smaller squares, no two the same
-   size. The tile holds it and its three rotations, at 2px per unit. It sits
-   behind the header and fades out above the text, so running text always
-   sits on the plain background. The drawing is a mask, so each theme only
-   sets --motif-ink.
+   Background: fog
+   Soft banks of mist along the top and bottom of the window: white over the
+   blue-grey page in the light theme, pale blue over navy in the dark one.
+   They stay put while the page scrolls, and the middle stays clear. A
+   fractal-noise mask breaks them into wisps. Each theme sets --fog, an
+   "r, g, b" colour.
    -------------------------------------------------------------------------- */
-
-:root {
-  --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-0.25 -0.25 224 224'%3E%3Cpath id='q' d='M0 0h112M85 27h27M50 35h43M82 46h30M0 50h65M63 52h25M54 59h16M70 70h42M29 75h41M0 79h33M0 112h112M0 0v112M29 50v29M33 75v37M50 0v50M54 50v25M63 50v9M65 35v17M70 52v60M82 35v17M85 0v35M88 46v24M93 27v19M112 0v112' fill='none' stroke='%23000' stroke-width='0.5' shape-rendering='crispEdges'/%3E%3Cuse href='%23q' transform='translate(112 0) rotate(90 56 56)'/%3E%3Cuse href='%23q' transform='translate(0 112) rotate(270 56 56)'/%3E%3Cuse href='%23q' transform='translate(112 112) rotate(180 56 56)'/%3E%3C/svg%3E");
-  --motif-size: 448px;
-  --motif-height: 13rem;
-}
 
 body::before {
   content: "";
-  position: absolute;
-  inset: 0 0 auto;
+  position: fixed;
+  inset: 0;
   z-index: -1;
-  height: var(--motif-height);
   pointer-events: none;
-  background-image: linear-gradient(var(--motif-ink), transparent);
-  -webkit-mask: var(--motif) 50% 0 / var(--motif-size) repeat;
-  mask: var(--motif) 50% 0 / var(--motif-size) repeat;
+  background:
+    radial-gradient(ellipse 62% 40% at 6% 0%, rgba(var(--fog), 0.75), transparent 72%),
+    radial-gradient(ellipse 54% 34% at 96% 4%, rgba(var(--fog), 0.6), transparent 72%),
+    radial-gradient(ellipse 80% 30% at 20% 100%, rgba(var(--fog), 0.7), transparent 70%),
+    radial-gradient(ellipse 62% 28% at 90% 98%, rgba(var(--fog), 0.55), transparent 70%);
+  -webkit-mask: var(--mist) 0 0 / 960px 640px, linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5));
+  mask: var(--mist) 0 0 / 960px 640px, linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5));
+}
+
+:root {
+  --mist: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='640'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0022 0.0055' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.4 0 0 0 -0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+}
+
+[data-theme="dark"] body::before {
+  opacity: 0.5;
 }
 
 @media (forced-colors: active), (prefers-contrast: more) {
@@ -408,32 +422,363 @@ main {
   margin-bottom: 0;
 }
 
+.page-content h2 {
+  scroll-margin-top: 1.25rem;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* --------------------------------------------------------------------------
-   Lists of results (Research page)
-   A Markdown definition list: the problem on one line, then a ": " line for
-   the result and a second ": " line, shown in grey, for how it was obtained.
+   Research page
    -------------------------------------------------------------------------- */
 
-.page-content dl {
-  margin: 0.75rem 0 1rem;
+/* Jump links under the introduction. */
+.toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 1.25rem 0 0;
+  font-family: var(--sans);
+  font-size: 0.86rem;
 }
 
-.page-content dt {
-  margin-top: 1.15rem;
-  font-style: italic;
-  line-height: 1.4;
+.toc a {
+  padding: 0.2rem 0.75rem;
+  color: var(--muted);
+  text-decoration: none;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
 }
 
-.page-content dt:first-child {
+.toc a:hover {
+  color: var(--link);
+  border-color: currentColor;
+}
+
+/* Each project is a panel; side projects are smaller panels ("cards"). */
+.project,
+.card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+}
+
+.project {
+  margin: 1.75rem 0;
+  padding: 1.5rem 1.75rem 1.65rem;
+}
+
+.project > :first-child,
+.card > :first-child {
   margin-top: 0;
 }
 
-.page-content dd {
-  margin: 0.1rem 0 0;
+.project > :last-child,
+.card > :last-child {
+  margin-bottom: 0;
 }
 
-.page-content dd + dd {
+/* The topic label above a project's title, led by a short accent line. */
+.eyebrow {
+  margin: 0 0 0.35rem;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--muted);
+}
+
+.eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 1.1rem;
+  height: 2px;
+  margin-right: 0.55rem;
+  vertical-align: middle;
+  background: var(--link);
+  border-radius: 1px;
+}
+
+.project > h2 {
+  margin-top: 0;
+  scroll-margin-top: 3.5rem;
+}
+
+/* Results inside a project, separated by a thin line. */
+.project h3 {
+  margin: 1.6rem 0 0.55rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--rule);
+}
+
+.how {
+  font-size: 0.95em;
+  color: var(--muted);
+}
+
+/* Range chart (_includes/range-chart.html): the interval known before and
+   now, as two bars on one scale with a value at each end. */
+.range-chart {
+  margin: 1.1rem 0 1.15rem;
+  font-family: var(--sans);
+}
+
+.rc-row {
+  display: grid;
+  grid-template-columns: 3.6rem minmax(0, 1fr);
+  align-items: center;
+  column-gap: 0.5rem;
+  height: 2rem;
+}
+
+.rc-name {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.rc-track {
+  position: relative;
+  height: 100%;
+  margin-inline: 3rem;
+}
+
+.rc-bar {
+  position: absolute;
+  top: 50%;
+  left: var(--lo);
+  right: calc(100% - var(--hi));
+  height: 0.5rem;
+  transform: translateY(-50%);
+  background: var(--chart-was);
+  border-radius: 0.25rem;
+}
+
+.is-now .rc-bar {
+  background: var(--chart-now);
+}
+
+.rc-val {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.85rem;
+  line-height: 1;
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.is-now .rc-val {
+  font-weight: 500;
+  color: var(--text);
+}
+
+.rc-lo {
+  right: calc(100% - var(--lo));
+  padding-right: 0.5rem;
+}
+
+.rc-hi {
+  left: var(--hi);
+  padding-left: 0.5rem;
+}
+
+.rc-caption {
+  margin: 0.45rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* Shorter results (_includes/result.html): title, then "before → after". */
+.results {
+  margin: 0.4rem 0 1rem;
+}
+
+.result {
+  padding: 0.8rem 0;
+}
+
+.result + .result {
+  border-top: 1px solid var(--rule);
+}
+
+.result:first-child {
+  padding-top: 0.3rem;
+}
+
+.result:last-child {
+  padding-bottom: 0;
+}
+
+.result-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.1rem 1.25rem;
+}
+
+.result-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.result-figure {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.result-figure .was {
+  color: var(--muted);
+}
+
+.result-figure .arrow {
+  margin: 0 0.35em;
+  color: var(--faint);
+}
+
+.result-figure .now {
+  font-weight: 600;
+}
+
+.result-text {
+  margin-top: 0.2rem;
+  font-size: 0.95em;
+  color: var(--muted);
+}
+
+.result-text p {
+  margin: 0;
+}
+
+/* Label/description rows: a definition list followed by {: .facts}. */
+.page-content dl.facts {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.65rem 1.25rem;
+  margin: 1rem 0 1.25rem;
+}
+
+.facts dt {
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 0;
+}
+
+/* A short pipeline: boxes joined by arrows. */
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: 0.5rem;
+  margin: 1.25rem 0 1.5rem;
+  padding: 0;
+  list-style: none;
+  font-family: var(--sans);
+  font-size: 0.86rem;
+}
+
+.flow li {
+  display: flex;
+  align-items: center;
+  margin: 0;
+}
+
+.flow li + li::before {
+  content: "";
+  width: 0.4rem;
+  height: 0.4rem;
+  margin: 0 0.6rem 0 0.45rem;
+  border-top: 1.5px solid var(--faint);
+  border-right: 1.5px solid var(--faint);
+  transform: rotate(45deg);
+}
+
+.flow span {
+  padding: 0.28rem 0.6rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+
+/* Side projects: a grid of small cards. */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.cards .card {
+  padding: 1rem 1.15rem 1.05rem;
+}
+
+.cards .card > h3:first-child {
+  margin-bottom: 0.15rem;
+  font-size: 1.02rem;
+  line-height: 1.35;
+}
+
+.cards .card p:not(.meta) {
+  font-size: 0.95em;
+}
+
+@media (max-width: 34rem) {
+  .page-content dl.facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.1rem;
+  }
+
+  .facts dd {
+    margin-bottom: 0.75rem;
+  }
+
+  .project,
+  .card {
+    padding-inline: 1rem;
+  }
+
+  .rc-track {
+    margin-inline: 2.75rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .rc-bar {
+    forced-color-adjust: none;
+    background: GrayText;
+  }
+
+  .is-now .rc-bar {
+    background: CanvasText;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -737,7 +1082,21 @@ main {
   }
 
   li,
-  .pub {
+  .pub,
+  .card,
+  .result {
     break-inside: avoid;
+  }
+
+  .project,
+  .card {
+    background: none;
+    border-color: #cccccc;
+    box-shadow: none;
+  }
+
+  .rc-bar {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
   }
 }

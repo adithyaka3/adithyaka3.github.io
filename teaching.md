@@ -2,7 +2,7 @@
 layout: page
 title: Teaching
 permalink: /teaching/
-description: Teaching and service by Adithya K Anil.
+description: Teaching by Adithya K Anil, and the Databased Club at IISc.
 ---
 
 ## Teaching assistant
@@ -14,9 +14,7 @@ Indian Institute of Science&nbsp;· Autumn&nbsp;2026
 
 Tutorial sessions, practice problems, and exam grading for a class that includes graduate students.
 
-## Service and outreach
-
-### Databased Club, IISc
+## Databased Club, IISc
 
 Member&nbsp;· Aug&nbsp;2023&nbsp;–&nbsp;present
 {: .meta}

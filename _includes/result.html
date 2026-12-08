@@ -1,0 +1,13 @@
+{%- comment -%}
+  One row in a list of results: the problem, a "before → after" figure on
+  the right, and a sentence or two below (Markdown allowed).
+
+  {% include result.html title="Packing squares into a square"
+     before="0.40" after="0.45" text="What the numbers mean, and how." %}
+
+  `before` is optional; without it only `after` is shown.
+{%- endcomment -%}
+<div class="result">
+<div class="result-head"><h4 class="result-title">{{ include.title }}</h4><p class="result-figure">{% if include.before %}<span class="was">{{ include.before }}</span><span class="arrow" aria-hidden="true">→</span><span class="visually-hidden">improved to</span>{% endif %}<span class="now">{{ include.after }}</span></p></div>
+<div class="result-text">{{ include.text | markdownify }}</div>
+</div>

@@ -1,0 +1,33 @@
+{%- comment -%}
+  Range chart for a bound result: the interval in which the true value was
+  known to lie before (pale bar) and now (dark bar), on one shared scale.
+  Every endpoint is labelled, so no axis is drawn. The caption gets a final
+  sentence saying how much smaller the gap between the bounds is.
+
+  {% include range-chart.html was_lo="7" was_hi="9.843" now_lo="7" now_hi="8.65"
+     caption="Range for the total volume that guarantees a cover." %}
+
+  Write the four numbers as plain decimals; they are printed as given.
+{%- endcomment -%}
+{%- assign was_lo = include.was_lo | plus: 0 -%}
+{%- assign was_hi = include.was_hi | plus: 0 -%}
+{%- assign now_lo = include.now_lo | plus: 0 -%}
+{%- assign now_hi = include.now_hi | plus: 0 -%}
+{%- assign min = was_lo | at_most: now_lo -%}
+{%- assign max = was_hi | at_least: now_hi -%}
+{%- assign span = max | minus: min -%}
+{%- assign x1 = was_lo | minus: min | times: 100.0 | divided_by: span | round: 2 -%}
+{%- assign x2 = was_hi | minus: min | times: 100.0 | divided_by: span | round: 2 -%}
+{%- assign x3 = now_lo | minus: min | times: 100.0 | divided_by: span | round: 2 -%}
+{%- assign x4 = now_hi | minus: min | times: 100.0 | divided_by: span | round: 2 -%}
+{%- assign was_gap = was_hi | minus: was_lo -%}
+{%- assign now_gap = now_hi | minus: now_lo -%}
+{%- assign kept = now_gap | times: 100.0 | divided_by: was_gap -%}
+{%- assign closed = 100 | minus: kept | round -%}
+<div class="range-chart">
+<div class="rc-plot" role="img" aria-label="Before: {{ include.was_lo }} to {{ include.was_hi }}. Now: {{ include.now_lo }} to {{ include.now_hi }}.">
+<div class="rc-row"><span class="rc-name">Before</span><span class="rc-track" style="--lo: {{ x1 }}%; --hi: {{ x2 }}%"><span class="rc-val rc-lo">{{ include.was_lo }}</span><span class="rc-bar"></span><span class="rc-val rc-hi">{{ include.was_hi }}</span></span></div>
+<div class="rc-row is-now"><span class="rc-name">Now</span><span class="rc-track" style="--lo: {{ x3 }}%; --hi: {{ x4 }}%"><span class="rc-val rc-lo">{{ include.now_lo }}</span><span class="rc-bar"></span><span class="rc-val rc-hi">{{ include.now_hi }}</span></span></div>
+</div>
+<p class="rc-caption">{{ include.caption }} The gap between the bounds is {{ closed }}% smaller.</p>
+</div>
