@@ -1,8 +1,8 @@
 {%- comment -%}
-  Range chart for a bound result: the interval in which the true value was
-  known to lie before (pale bar) and now (dark bar), on one shared scale.
-  Every endpoint is labelled, so no axis is drawn. The caption gets a final
-  sentence saying how much smaller the gap between the bounds is.
+  Number line for a bound result. The dark segment is the range in which the
+  true value is known to lie now, the light segment the range known before
+  this work. Bounds that this work replaced are labelled above the line,
+  current bounds below it.
 
   {% include range-chart.html was_lo="7" was_hi="9.843" now_lo="7" now_hi="8.65"
      caption="Range for the total volume that guarantees a cover." %}
@@ -20,14 +20,18 @@
 {%- assign x2 = was_hi | minus: min | times: 100.0 | divided_by: span | round: 2 -%}
 {%- assign x3 = now_lo | minus: min | times: 100.0 | divided_by: span | round: 2 -%}
 {%- assign x4 = now_hi | minus: min | times: 100.0 | divided_by: span | round: 2 -%}
-{%- assign was_gap = was_hi | minus: was_lo -%}
-{%- assign now_gap = now_hi | minus: now_lo -%}
-{%- assign kept = now_gap | times: 100.0 | divided_by: was_gap -%}
-{%- assign closed = 100 | minus: kept | round -%}
-<div class="range-chart">
-<div class="rc-plot" role="img" aria-label="Before: {{ include.was_lo }} to {{ include.was_hi }}. Now: {{ include.now_lo }} to {{ include.now_hi }}.">
-<div class="rc-row"><span class="rc-name">Before</span><span class="rc-track" style="--lo: {{ x1 }}%; --hi: {{ x2 }}%"><span class="rc-val rc-lo">{{ include.was_lo }}</span><span class="rc-bar"></span><span class="rc-val rc-hi">{{ include.was_hi }}</span></span></div>
-<div class="rc-row is-now"><span class="rc-name">Now</span><span class="rc-track" style="--lo: {{ x3 }}%; --hi: {{ x4 }}%"><span class="rc-val rc-lo">{{ include.now_lo }}</span><span class="rc-bar"></span><span class="rc-val rc-hi">{{ include.now_hi }}</span></span></div>
+<figure class="range-chart">
+<div class="rc-line" role="img" aria-label="Known before this work: {{ include.was_lo }} to {{ include.was_hi }}. Known now: {{ include.now_lo }} to {{ include.now_hi }}.">
+<span class="rc-was" style="--lo: {{ x1 }}%; --hi: {{ x2 }}%"></span>
+<span class="rc-now" style="--lo: {{ x3 }}%; --hi: {{ x4 }}%"></span>
+{%- if was_lo != now_lo %}
+<span class="rc-val rc-old{% if x1 == 0 %} rc-start{% endif %}" style="--at: {{ x1 }}%">{{ include.was_lo }}</span>
+{%- endif %}
+{%- if was_hi != now_hi %}
+<span class="rc-val rc-old{% if x2 == 100 %} rc-end{% endif %}" style="--at: {{ x2 }}%">{{ include.was_hi }}</span>
+{%- endif %}
+<span class="rc-val{% if x3 == 0 %} rc-start{% endif %}" style="--at: {{ x3 }}%">{{ include.now_lo }}</span>
+<span class="rc-val{% if x4 == 100 %} rc-end{% endif %}" style="--at: {{ x4 }}%">{{ include.now_hi }}</span>
 </div>
-<p class="rc-caption">{{ include.caption }} The gap between the bounds is {{ closed }}% smaller.</p>
-</div>
+<figcaption>{{ include.caption }}</figcaption>
+</figure>

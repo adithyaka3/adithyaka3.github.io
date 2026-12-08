@@ -11,9 +11,6 @@
   --faint: #7f8995;
   --rule: #d3dbe2;
   --surface: #edf1f4;
-  --card: #fbfcfd;
-  --card-border: #d3dbe2;
-  --card-shadow: 0 1px 2px rgba(22, 40, 60, 0.05), 0 6px 20px rgba(22, 40, 60, 0.05);
   --link: #1a4f8f;
   --link-hover: #0d3566;
   --underline: rgba(26, 79, 143, 0.3);
@@ -38,9 +35,6 @@
   --faint: #62758e;
   --rule: #22324a;
   --surface: #182742;
-  --card: #13203a;
-  --card-border: #1f2f49;
-  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 6px 20px rgba(0, 0, 0, 0.2);
   --link: #8fb8ee;
   --link-hover: #b9d3f6;
   --underline: rgba(143, 184, 238, 0.35);
@@ -446,82 +440,37 @@ main {
 .toc {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
-  margin: 1.25rem 0 0;
+  gap: 0.3rem 1.4rem;
+  margin: 1rem 0 0;
   font-family: var(--sans);
-  font-size: 0.86rem;
+  font-size: 0.875rem;
 }
 
 .toc a {
-  padding: 0.2rem 0.75rem;
-  color: var(--muted);
   text-decoration: none;
-  background: var(--card);
-  border: 1px solid var(--rule);
-  border-radius: 999px;
 }
 
 .toc a:hover {
-  color: var(--link);
-  border-color: currentColor;
+  text-decoration: underline;
 }
 
-/* Each project is a panel; side projects are smaller panels ("cards"). */
+/* Each project, and the list of other projects, is a section that opens
+   with a thin rule. */
 .project,
-.card {
-  background: var(--card);
-  border: 1px solid var(--card-border);
-  border-radius: 12px;
-  box-shadow: var(--card-shadow);
-}
-
-.project {
-  margin: 1.75rem 0;
-  padding: 1.5rem 1.75rem 1.65rem;
-}
-
-.project > :first-child,
-.card > :first-child {
-  margin-top: 0;
-}
-
-.project > :last-child,
-.card > :last-child {
-  margin-bottom: 0;
-}
-
-/* The topic label above a project's title, led by a short accent line. */
-.eyebrow {
-  margin: 0 0 0.35rem;
-  font-family: var(--sans);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.eyebrow::before {
-  content: "";
-  display: inline-block;
-  width: 1.1rem;
-  height: 2px;
-  margin-right: 0.55rem;
-  vertical-align: middle;
-  background: var(--link);
-  border-radius: 1px;
-}
-
-.project > h2 {
-  margin-top: 0;
-  scroll-margin-top: 3.5rem;
-}
-
-/* Results inside a project, separated by a thin line. */
-.project h3 {
-  margin: 1.6rem 0 0.55rem;
-  padding-top: 1.4rem;
+.other-projects {
+  margin-top: 2.5rem;
+  padding-top: 2rem;
   border-top: 1px solid var(--rule);
+}
+
+.project > h2:first-child,
+.other-projects > h2:first-child {
+  margin-top: 0;
+}
+
+/* Results inside a project. */
+.project h3 {
+  margin: 2rem 0 0.5rem;
 }
 
 .how {
@@ -529,102 +478,78 @@ main {
   color: var(--muted);
 }
 
-/* Range chart (_includes/range-chart.html): the interval known before and
-   now, as two bars on one scale with a value at each end. */
+/* Number line for a bound (_includes/range-chart.html). The dark segment is
+   the range known now, the light one the range known before this work.
+   Bounds this work replaced are labelled above the line, current ones
+   below it. */
 .range-chart {
-  margin: 1.1rem 0 1.15rem;
+  margin: 1.25rem 0;
   font-family: var(--sans);
 }
 
-.rc-row {
-  display: grid;
-  grid-template-columns: 3.6rem minmax(0, 1fr);
-  align-items: center;
-  column-gap: 0.5rem;
-  height: 2rem;
-}
-
-.rc-name {
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.rc-track {
+.rc-line {
   position: relative;
-  height: 100%;
-  margin-inline: 3rem;
+  height: 3rem;
 }
 
-.rc-bar {
+.rc-was,
+.rc-now {
   position: absolute;
   top: 50%;
   left: var(--lo);
   right: calc(100% - var(--hi));
-  height: 0.5rem;
+  height: 0.375rem;
   transform: translateY(-50%);
   background: var(--chart-was);
-  border-radius: 0.25rem;
 }
 
-.is-now .rc-bar {
+.rc-now {
   background: var(--chart-now);
 }
 
 .rc-val {
   position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
+  bottom: 0;
+  left: var(--at);
+  transform: translateX(-50%);
   font-size: 0.85rem;
+  font-weight: 500;
   line-height: 1;
-  color: var(--muted);
+  color: var(--text);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 
-.is-now .rc-val {
-  font-weight: 500;
-  color: var(--text);
+.rc-val.rc-old {
+  top: 0;
+  bottom: auto;
+  font-weight: 400;
+  color: var(--muted);
 }
 
-.rc-lo {
-  right: calc(100% - var(--lo));
-  padding-right: 0.5rem;
+.rc-val.rc-start {
+  transform: none;
 }
 
-.rc-hi {
-  left: var(--hi);
-  padding-left: 0.5rem;
+.rc-val.rc-end {
+  transform: translateX(-100%);
 }
 
-.rc-caption {
-  margin: 0.45rem 0 0;
+.range-chart figcaption {
+  margin-top: 0.5rem;
   font-size: 0.8rem;
   line-height: 1.5;
   color: var(--muted);
 }
 
-/* Shorter results (_includes/result.html): title, then "before → after". */
+/* Shorter results (_includes/result.html): a title with the figure on the
+   right, then a sentence or two. */
 .results {
-  margin: 0.4rem 0 1rem;
-}
-
-.result {
-  padding: 0.8rem 0;
+  margin: 0.75rem 0 1rem;
 }
 
 .result + .result {
-  border-top: 1px solid var(--rule);
-}
-
-.result:first-child {
-  padding-top: 0.3rem;
-}
-
-.result:last-child {
-  padding-bottom: 0;
+  margin-top: 1rem;
 }
 
 .result-head {
@@ -673,18 +598,15 @@ main {
 /* Label/description rows: a definition list followed by {: .facts}. */
 .page-content dl.facts {
   display: grid;
-  grid-template-columns: 7rem minmax(0, 1fr);
+  grid-template-columns: 6.5rem minmax(0, 1fr);
   align-items: baseline;
-  gap: 0.65rem 1.25rem;
+  gap: 0.6rem 1.25rem;
   margin: 1rem 0 1.25rem;
 }
 
 .facts dt {
   font-family: var(--sans);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+  font-size: 0.875rem;
   color: var(--muted);
 }
 
@@ -692,62 +614,29 @@ main {
   margin: 0;
 }
 
-/* A short pipeline: boxes joined by arrows. */
+/* A short pipeline, written as a list: steps joined by arrows. The arrow
+   uses the serif face, whose font request includes it. */
 .flow {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  row-gap: 0.5rem;
-  margin: 1.25rem 0 1.5rem;
+  margin: 1rem 0 1.25rem;
   padding: 0;
   list-style: none;
   font-family: var(--sans);
-  font-size: 0.86rem;
+  font-size: 0.875rem;
+  color: var(--muted);
 }
 
 .flow li {
-  display: flex;
-  align-items: center;
   margin: 0;
 }
 
 .flow li + li::before {
-  content: "";
-  width: 0.4rem;
-  height: 0.4rem;
-  margin: 0 0.6rem 0 0.45rem;
-  border-top: 1.5px solid var(--faint);
-  border-right: 1.5px solid var(--faint);
-  transform: rotate(45deg);
-}
-
-.flow span {
-  padding: 0.28rem 0.6rem;
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-radius: 6px;
-}
-
-/* Side projects: a grid of small cards. */
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
-  gap: 1rem;
-  margin-top: 1rem;
-}
-
-.cards .card {
-  padding: 1rem 1.15rem 1.05rem;
-}
-
-.cards .card > h3:first-child {
-  margin-bottom: 0.15rem;
-  font-size: 1.02rem;
-  line-height: 1.35;
-}
-
-.cards .card p:not(.meta) {
-  font-size: 0.95em;
+  content: "→";
+  content: "→" / "";
+  margin: 0 0.55rem;
+  font-family: var(--serif);
+  color: var(--faint);
 }
 
 @media (max-width: 34rem) {
@@ -759,24 +648,16 @@ main {
   .facts dd {
     margin-bottom: 0.75rem;
   }
-
-  .project,
-  .card {
-    padding-inline: 1rem;
-  }
-
-  .rc-track {
-    margin-inline: 2.75rem;
-  }
 }
 
 @media (forced-colors: active) {
-  .rc-bar {
+  .rc-was,
+  .rc-now {
     forced-color-adjust: none;
     background: GrayText;
   }
 
-  .is-now .rc-bar {
+  .rc-now {
     background: CanvasText;
   }
 }
@@ -1083,19 +964,13 @@ main {
 
   li,
   .pub,
-  .card,
-  .result {
+  .result,
+  .range-chart {
     break-inside: avoid;
   }
 
-  .project,
-  .card {
-    background: none;
-    border-color: #cccccc;
-    box-shadow: none;
-  }
-
-  .rc-bar {
+  .rc-was,
+  .rc-now {
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
   }

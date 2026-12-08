@@ -4,20 +4,21 @@ title: Research
 permalink: /research/
 description: Research on online geometric packing and covering, heavy-tailed multi-armed bandits, and monsoon rainfall prediction.
 # How this page is written:
-# - Each project is a panel: <section class="project" markdown="1"> ...
-#   </section>. Inside it: a topic label followed by {: .eyebrow}, the "##"
-#   heading, a details line followed by {: .meta} (lab · advisor · dates),
-#   then the content. Keep blank lines around the <section> tags.
-# - Results inside a project are "###" headings; a thin line separates them.
-#   A bound result can add a chart of the range known before and now; see
-#   _includes/range-chart.html.
+# - Each project is a <section class="project" markdown="1"> ... </section>
+#   block, which opens with a thin rule. Inside it: the "##" heading, a
+#   details line followed by {: .meta} (lab · advisor · dates), then the
+#   content. Keep blank lines around the <section> tags.
+# - Results inside a project are "###" headings. A bound result can add a
+#   number line of the known range; see _includes/range-chart.html.
 # - Shorter results use _includes/result.html: a title, a "before → after"
 #   figure, and a sentence or two.
 # - Label/description rows (Setting, Idea, Result, ...) are a Markdown
 #   definition list (a label line, then ": " and the text) ending with
 #   {: .facts} on the line after the last description. Put a blank line
 #   between pairs.
-# - Side projects are small cards under "Other projects".
+# - Side projects go in the <section class="other-projects"> block at the
+#   end: a "###" heading, a date line followed by {: .meta}, and a short
+#   paragraph each.
 # - The links under the first paragraph jump to the "##" headings; if you
 #   rename a heading, update its link.
 ---
@@ -32,9 +33,6 @@ I work on online algorithms, mainly online geometric packing and covering, where
 </nav>
 
 <section class="project" markdown="1">
-
-Online algorithms
-{: .eyebrow}
 
 ## Online geometric packing and covering
 
@@ -59,7 +57,7 @@ Poster at the [Workshop on Recent Advances in Algorithms](https://web.iitd.ac.in
 
 Squares that may be rotated by any angle arrive online and are packed into unit bins. We improve the asymptotic competitive ratio from 2.306 to about **2.093**, and give the first lower bound for the problem, 1.6.
 
-{% include range-chart.html was_lo="1" was_hi="2.306" now_lo="1.6" now_hi="2.093" caption="Range for the best possible asymptotic competitive ratio. Before this work, only the trivial lower bound of 1 was known." %}
+{% include range-chart.html was_lo="1" was_hi="2.306" now_lo="1.6" now_hi="2.093" caption="Range for the best possible asymptotic competitive ratio." %}
 
 We construct packing templates that let one-dimensional Super Harmonic techniques apply to squares with arbitrary rotations, and an adversarial sequence that gives the lower bound.
 {: .how}
@@ -75,9 +73,6 @@ We construct packing templates that let one-dimensional Super Harmonic technique
 </section>
 
 <section class="project" markdown="1">
-
-Online learning
-{: .eyebrow}
 
 ## Heavy-tailed multi-armed bandits
 
@@ -101,9 +96,6 @@ Experiments
 
 <section class="project" markdown="1">
 
-Machine learning
-{: .eyebrow}
-
 ## Indian summer monsoon prediction
 
 Centre for Atmospheric and Oceanic Sciences, IISc&nbsp;· Advisor: [Prof.&nbsp;Ravi Nanjundiah](https://caos.iisc.ac.in/ravi.html)&nbsp;· May&nbsp;–&nbsp;Dec&nbsp;2025
@@ -112,11 +104,11 @@ Centre for Atmospheric and Oceanic Sciences, IISc&nbsp;· Advisor: [Prof.&nbsp;R
 With collaborators at ARTPARK, IISc, we predicted annual Indian summer monsoon rainfall months in advance from large-scale global climate data.
 
 <ol class="flow" aria-label="Prediction pipeline">
-<li><span>Climate data</span></li>
-<li><span>Autoencoders</span></li>
-<li><span>Features</span></li>
-<li><span>XGBoost</span></li>
-<li><span>Rainfall forecast</span></li>
+<li>Climate data</li>
+<li>Autoencoders</li>
+<li>Features</li>
+<li>XGBoost</li>
+<li>Rainfall forecast</li>
 </ol>
 
 Method
@@ -131,11 +123,9 @@ Presented
 
 </section>
 
+<section class="other-projects" markdown="1">
+
 ## Other projects
-
-<div class="cards" markdown="1">
-
-<div class="card" markdown="1">
 
 ### Balanced graph coloring via the power of k choices
 
@@ -144,20 +134,12 @@ Jan&nbsp;–&nbsp;Apr&nbsp;2026
 
 I adapted the power-of-k-choices heuristic from balls-into-bins load balancing to parallel graph coloring. In parallel Louvain community detection, it gave more balanced color classes than First Fit and faster runtimes on skewed graphs, but added overhead on denser graphs.
 
-</div>
-
-<div class="card" markdown="1">
-
 ### MAVERIK: multimodal video retrieval
 
 2025
 {: .meta}
 
 A search engine that maps natural-language queries to timestamps in videos by indexing objects, on-screen text, speech and generated frame captions.
-
-</div>
-
-<div class="card" markdown="1">
 
 ### Conformal prediction
 
@@ -166,10 +148,6 @@ Course study project&nbsp;· Jan&nbsp;–&nbsp;Apr&nbsp;2025
 
 I studied conformal prediction following Angelopoulos et al. and tested empirically whether its prediction sets contain the true outcome as often as the theory guarantees, across several models and significance levels from 0.01 to&nbsp;0.5.
 
-</div>
-
-<div class="card" markdown="1">
-
 ### PowerSGD for distributed training
 
 Course study project&nbsp;· Jan&nbsp;–&nbsp;Apr&nbsp;2025
@@ -177,6 +155,4 @@ Course study project&nbsp;· Jan&nbsp;–&nbsp;Apr&nbsp;2025
 
 I studied the low-rank gradient compression of PowerSGD (Vogels, Karimireddy, and Jaggi, 2019) and built a prototype that emulates distributed training, with multiple processes acting as worker nodes.
 
-</div>
-
-</div>
+</section>
